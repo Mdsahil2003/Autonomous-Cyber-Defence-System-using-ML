@@ -1,0 +1,17 @@
+{
+  "scaler": false,
+  "label_encoded_cols": [
+    "protocol_type",
+    "service",
+    "flag"
+  ],
+  "classes": [
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R",
+    "normal"
+  ],
+  "model_version": "v5.0",
+  "features_required": 41
+}

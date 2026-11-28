@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel SOC</title>
+  <link rel="stylesheet" href="/static/soc.css">
+  <script defer src="/static/soc.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="topbar">
+      <span class="brand">Sentinel SOC</span>{% if config.get("SOURCE_TELEMETRY_ENABLED") %}<nav aria-label="Workspace"><a href="/soc/coverage">Coverage and incidents</a></nav>{% endif %}
+      <div id="identity" class="inline" hidden>
+        <span id="account"></span>
+        <button id="logout" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="status" role="status" aria-live="polite">Checking session…</p>
+    <p id="error" role="alert" hidden></p>
+    <button id="retry" type="button" hidden>Retry session check</button>
+    <section id="sign-in" class="panel login" aria-labelledby="login-title" hidden>
+      <h1 id="login-title" tabindex="-1">Sign in</h1>
+      <form id="login-form">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <h1 id="workspace-title" tabindex="-1">Telemetry events</h1>
+      <p id="classifier-status" class="muted" role="status">Checking classifier status...</p>
+      <div class="workspace-grid">
+        <section class="panel" aria-labelledby="queue-title">
+          <div class="queue-heading">
+            <div>
+              <h2 id="queue-title">Event queue</h2>
+              <p id="event-count" class="muted"></p>
+            </div>
+            <label>Classification
+              <select id="filter">
+                <option value="">All classes</option>
+                <option value="normal">Normal</option>
+                <option>DoS</option><option>Probe</option><option>R2L</option><option>U2R</option>
+              </select>
+            </label>
+          </div>
+          <div id="queue" aria-busy="false">
+            <p id="queue-message" role="status"></p>
+            <ul id="events" class="events"></ul>
+          </div>
+          <nav class="inline pagination" aria-label="Event pages">
+            <button id="previous" type="button" disabled>Previous</button>
+            <span id="range"></span>
+            <button id="next" type="button" disabled>Next</button>
+          </nav>
+        </section>
+        <section id="ingest" class="panel" aria-labelledby="ingest-title" hidden>
+          <h2 id="ingest-title">Submit telemetry</h2>
+          <form id="ingest-form">
+            <label>Raw feature JSON
+              <textarea id="features" rows="10" spellcheck="false" aria-describedby="feature-help" required></textarea>
+            </label>
+            <p id="feature-help" class="muted">Provide a JSON object with all 41 named NSL-KDD features.</p>
+            <p id="ingest-error" role="alert" hidden></p>
+            <button class="primary" type="submit">Classify and store</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="event-dialog" aria-labelledby="event-title">
+    <div class="dialog-heading">
+      <h2 id="event-title">Event details</h2>
+      <form method="dialog"><button autofocus type="submit">Close</button></form>
+    </div>
+    <p id="detail-message" role="status"></p>
+    <p id="detail-error" role="alert" hidden></p>
+    <div id="event-content" hidden>
+      <dl id="event-meta" class="metadata"></dl>
+      <details>
+        <summary>Raw features</summary>
+        <pre id="event-features"></pre>
+      </details>
+      <section aria-labelledby="review-title">
+        <h3 id="review-title">Analyst reviews</h3>
+        <ul id="reviews" class="reviews"></ul>
+        <form id="review-form" hidden>
+          <label>Verdict
+            <select name="verdict" required>
+              <option value="confirmed">Confirmed</option>
+              <option value="false_positive">False positive</option>
+              <option value="needs_follow_up">Needs follow-up</option>
+            </select>
+          </label>
+          <label>Review note <textarea name="note" rows="3" maxlength="2000"></textarea></label>
+          <button class="primary" type="submit">Save review</button>
+        </form>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

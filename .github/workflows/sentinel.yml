@@ -1,0 +1,22 @@
+name: Sentinel SOC checks
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install --upgrade "pip>=26.2"
+      - run: python -m pip install -r requirements-soc.txt -r requirements-mcp.txt
+      - run: python -m pip check
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -B tests/smoke_mcp.py
+      - run: node --check static/soc.js
+      - run: node --check static/coverage.js

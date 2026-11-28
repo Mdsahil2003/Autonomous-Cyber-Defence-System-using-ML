@@ -1,0 +1,10 @@
+{"schema_version":1,"source":"fixture-network","event_id":"n1","type":"network","observed_at":"2026-11-10T18:31:10+05:30","fields":{"peer":"192.0.2.10","packets":4500,"destination_ports":[21,22,23,24,25,26,27,28,29,30]}}
+{"schema_version":1,"source":"fixture-network","event_id":"n2","type":"network","observed_at":"2026-11-10T13:00:15Z","fields":{"peer":"192.0.2.10","packets":5500,"destination_ports":[31,32,33,34,35,36,37,38,39,40]}}
+{"schema_version":1,"source":"fixture-auth","event_id":"a1","type":"auth","observed_at":"2026-11-10T13:02:00Z","fields":{"account":"fixture-user","outcome":"failure","risk":"normal"}}
+{"schema_version":1,"source":"fixture-auth","event_id":"a2","type":"auth","observed_at":"2026-11-10T13:02:01Z","fields":{"account":"fixture-user","outcome":"failure","risk":"normal"}}
+{"schema_version":1,"source":"fixture-auth","event_id":"a3","type":"auth","observed_at":"2026-11-10T13:02:02Z","fields":{"account":"fixture-user","outcome":"failure","risk":"normal"}}
+{"schema_version":1,"source":"fixture-auth","event_id":"a4","type":"auth","observed_at":"2026-11-10T13:02:03Z","fields":{"account":"fixture-user","outcome":"failure","risk":"normal"}}
+{"schema_version":1,"source":"fixture-auth","event_id":"a5","type":"auth","observed_at":"2026-11-10T13:02:04Z","fields":{"account":"fixture-user","outcome":"failure","risk":"normal"}}
+{"schema_version":1,"source":"fixture-auth","event_id":"a6","type":"auth","observed_at":"2026-11-10T13:02:08Z","fields":{"account":"fixture-user","outcome":"success","risk":"elevated"}}
+{"schema_version":1,"source":"fixture-web","event_id":"w1","type":"web","observed_at":"2026-11-10T13:02:10Z","fields":{"client":"198.51.100.20","action":"blocked","signal":"flagged"}}
+{"schema_version":1,"source":"fixture-web","event_id":"w2","type":"web","observed_at":"2026-11-10T13:02:11Z","fields":{"client":"198.51.100.21","action":"blocked","signal":"none"}}

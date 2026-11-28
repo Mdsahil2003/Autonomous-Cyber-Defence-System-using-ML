@@ -1,0 +1,3 @@
+# Sentinel SOC workspace
+
+Read reports/PROGRESS.md before resuming. The supported analyst entry point is src/soc.py. Keep the older Flask demo and the bundled data and model artifacts intact. Verify telemetry and authentication with disposable accounts and databases. Keep the historical model benchmark distinct from production acceptance. Run the documented local checks and record gate evidence in reports after each update.

@@ -1,0 +1,17 @@
+{"schema_version":1,"source":"fixture-endpoint","event_id":"e0","type":"endpoint","observed_at":"2026-11-10T13:04:00Z","fields":{"host":"fixture-host-0","signal":"malware","severity":"high"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"eb0","type":"endpoint","observed_at":"2026-11-10T13:04:01Z","fields":{"host":"fixture-host-0","signal":"malware","severity":"medium"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"e1","type":"endpoint","observed_at":"2026-11-10T13:04:02Z","fields":{"host":"fixture-host-1","signal":"ransomware","severity":"high"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"eb1","type":"endpoint","observed_at":"2026-11-10T13:04:03Z","fields":{"host":"fixture-host-1","signal":"ransomware","severity":"medium"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"e2","type":"endpoint","observed_at":"2026-11-10T13:04:04Z","fields":{"host":"fixture-host-2","signal":"privilege_change","severity":"high"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"eb2","type":"endpoint","observed_at":"2026-11-10T13:04:05Z","fields":{"host":"fixture-host-2","signal":"privilege_change","severity":"medium"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"e3","type":"endpoint","observed_at":"2026-11-10T13:04:06Z","fields":{"host":"fixture-host-3","signal":"lateral_movement","severity":"high"}}
+{"schema_version":1,"source":"fixture-endpoint","event_id":"eb3","type":"endpoint","observed_at":"2026-11-10T13:04:07Z","fields":{"host":"fixture-host-3","signal":"lateral_movement","severity":"medium"}}
+{"schema_version":1,"source":"fixture-email","event_id":"m1","type":"email","observed_at":"2026-11-10T13:04:08Z","fields":{"mailbox":"sample@example.invalid","signal":"phishing","confidence":"high"}}
+{"schema_version":1,"source":"fixture-email","event_id":"m2","type":"email","observed_at":"2026-11-10T13:04:09Z","fields":{"mailbox":"sample@example.invalid","signal":"phishing","confidence":"medium"}}
+{"schema_version":1,"source":"fixture-egress","event_id":"g1","type":"egress","observed_at":"2026-11-10T13:04:10Z","fields":{"peer":"203.0.113.10","bytes":536870912,"approved":false}}
+{"schema_version":1,"source":"fixture-egress","event_id":"g2","type":"egress","observed_at":"2026-11-10T13:04:11Z","fields":{"peer":"203.0.113.10","bytes":536870912,"approved":false}}
+{"schema_version":1,"source":"fixture-egress","event_id":"g3","type":"egress","observed_at":"2026-11-10T13:04:12Z","fields":{"peer":"203.0.113.11","bytes":2147483648,"approved":true}}
+{"schema_version":1,"source":"fixture-cloud","event_id":"c1","type":"cloud","observed_at":"2026-11-10T13:04:13Z","fields":{"principal":"fixture-principal","action":"identity_use","risk":"elevated"}}
+{"schema_version":1,"source":"fixture-cloud","event_id":"c2","type":"cloud","observed_at":"2026-11-10T13:04:14Z","fields":{"principal":"fixture-principal","action":"privilege_change","risk":"elevated"}}
+{"schema_version":1,"source":"fixture-cloud","event_id":"c3","type":"cloud","observed_at":"2026-11-10T13:04:15Z","fields":{"principal":"fixture-principal","action":"privilege_change","risk":"normal"}}
+{"schema_version":1,"source":"fixture-cloud","event_id":"c4","type":"cloud","observed_at":"2026-11-10T13:04:16Z","fields":{"principal":"fixture-principal","action":"identity_use","risk":"normal"}}

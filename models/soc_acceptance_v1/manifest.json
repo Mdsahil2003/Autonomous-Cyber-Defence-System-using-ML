@@ -1,0 +1,42 @@
+{
+  "scope": "offline acceptance only",
+  "candidate_sha256": "ccba2cd67a0194856e72828336d3c056c7bdbe755ef0bf09d20d6d96838d29b1",
+  "selection": {
+    "family": "RandomForestClassifier",
+    "thresholds": [
+      0.08,
+      0.08
+    ]
+  },
+  "runtime": {
+    "python": "3.12.1",
+    "platform": "Windows",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.2",
+      "joblib": "1.4.2",
+      "scipy": "1.11.4",
+      "scikit-learn": "1.5.2",
+      "lightgbm": "4.6.0",
+      "xgboost": null
+    }
+  },
+  "inputs_sha256": {
+    "src/soc_acceptance.py": "c626c87a9528ce2e6ad18821ec5adc967269e2781685586a27bcf1f93e63190c",
+    "src/soc_model_review.py": "79144da258a09c38520838ab8586ee8f5bf062bcd9f1e531146d43be9150b860",
+    "src/soc_benchmark.py": "b082b4481ac9e9b463b080eff1a834e3626b654bb01654d349159bedb3e837dc",
+    "src/preprocess.py": "602012bfea7316853255eb165e481431b06031a48f2c932c39e569d96f42aa62",
+    "src/soc.py": "ec7585dcb5e60f016ac894677e6b0b65804ceff1ee98090a09f080ff62e33f98",
+    "src/deploy.py": "3452a02146a1237f600ee30554f166c7913276e0bca2af338e3bc90c7b1f8afd",
+    "models/soc_model_review.json": "2ff5ea7394e3200792650fbd5fa6b1b8885aa0c60012e6fac41a5b283124dd81",
+    "models/feature_order.json": "caa403cd5225a03ace9fa0aef0d7e9b78e67b321a34f07037c8dd02546d8f13c",
+    "models/preprocessing_config.json": "22c9cdb9914208b7f6e50aec2141403fd63c36fe976b0705280b07c9b07fe6e1",
+    "models/threat_detector_rf.pkl": "1d9d63c6f390af002b89ddc1912372633b72c463d73d3f87c46533e9af82df13",
+    "models/label_encoder_flag.pkl": "2e730109f05ef737804e0c03d5ac9ddad46b198e3882dba0d0b24d29088dda93",
+    "models/label_encoder_protocol.pkl": "2d415f290738c665e45f117cd79ff245b4a3a0d5d7f37b7f32a70fd4ec9596ed",
+    "models/label_encoder_service.pkl": "fddab95cc10308d766af6877e468cf8faaab24bcf9536a66dc37560ad5d95922",
+    "data/feature_mappings.json": "9931d72897d1eb6a53b6b5c58512e713bf68c824a550f8851233f5f28a245341",
+    "data/KDDTrain+.txt": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+    "data/KDDTest+.txt": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+  }
+}
