@@ -57,3 +57,26 @@ Account, host, mailbox and principal IDs must start with an ASCII letter or digi
 ```
 
 Coverage shows all 13 families and labels fixture and representative verification independently. Review state reflects the latest attributed review. Filter incidents by rule and live or fixture mode. Connector credentials and representative datasets are supplied separately for each actual deployment.
+## Local operational verification
+
+The mixed replay harness uses disposable source credentials and SQLite files. It submits synthetic records over localhost HTTP, pauses at the midpoint for an online backup and service replacement, resumes against the same database, and separately starts the restored backup. The workload interleaves unrelated entities and sends timestamped observations out of order. It includes deliberately low-signal suspicious records and benign records with an alerting signature.
+
+```powershell
+$python = '.\.soc-venv\Scripts\python.exe'
+& $python -X utf8 -B tests/mixed_replay.py --rounds 2 --interval-ms 0
+& $python -X utf8 -B tests/mixed_replay.py --rounds 20 --interval-ms 30 --output '<new-metrics.json>'
+```
+
+The harness distinguishes accepted originals, suppressed retries, schema rejects, and unauthorized requests. Per-family detection latency measures the HTTP time from sending the threshold-completing record to its committed response. The harness verifies the incident and exact evidence afterward. Throughput excludes service startup, restart and post-run evidence queries. The network record mix measures rule ingestion, without optional NSL-KDD inference. The lab simulates prolonged source outages by moving receipt times in its disposable database.
+
+Coverage displays last received time from the most recent distinct record. Each detection shows whether its live source type is ready, partially available, unavailable, or unconfigured. Awaiting and stale configured source names are listed on the affected cards. A fixture-only source is excluded from live availability.
+
+The telemetry logger emits one JSON line per HTTP outcome with an event and status. The fixed event names are accepted, duplicate_suppressed, rejected and ingest_failed. A correlation SQL failure also emits detection_failed and rolls back the observation and incident together. Coverage reads report stale_sources by telemetry type and count. These diagnostic lines omit tokens, identities, record IDs, endpoints contained in observations, payloads, and raw SQL errors. Use the known event field to ingest them into structured logs. Stale detection runs on Coverage reads and does not represent a background health poll.
+
+## Rare-attack advisories
+
+The composed runtime creates an advisory for a new versioned network observation when the active bundled classifier returns R2L or U2R. The advisory shares a source, peer, mode, and UTC five-minute window. Out-of-order observations join their original window, retrying the same observation creates no second advisory, and fixture evidence stays separate from live observations. Existing databases add the advisory tables on startup. Historical telemetry remains available and this release creates advisories on new accepted observations.
+
+Use the advisory panel on Coverage or GET `/soc/api/advisories` and `/soc/api/advisories/<id>`. Authenticated read sessions or read tokens can inspect source event IDs, times, model versions and scores. The evidence view prioritizes rare observations within its 100-item limit and reports the full count. Only analysts with browser sessions can POST a verdict and note to `/soc/api/advisories/<id>/reviews`. Reviews are attributed and retained across restart.
+
+Model scores are raw classifier scores. A maximum rare score below 0.75 is marked as weak evidence. Different predicted labels within the same window produce a mixed-classifications cue. The advisory keeps the latest attributed verdict visible and the reviewer can append a new verdict when evidence changes. All advisories remain in human review and show limited operational validation. Advisory tests measure review and deduplication behavior separately from classifier accuracy.

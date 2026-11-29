@@ -1,0 +1,990 @@
+{
+  "scope": "Retrospective diagnostics and separately captured benign stress; development only",
+  "sample_projection_sha256": "ff33693f8e5837ab6cad8d6b3184b746f188b6c85d5188daac48248b2752f9cd",
+  "pinned_sources_verified": [
+    "2018-02-15",
+    "2018-02-16",
+    "2018-02-21"
+  ],
+  "native_counts_before_exclusions": {
+    "2018-02-15": {
+      "Benign": 7819,
+      "DDOS attack-HOIC": 0,
+      "DDOS attack-LOIC-UDP": 0,
+      "DoS attacks-GoldenEye": 542,
+      "DoS attacks-Hulk": 0,
+      "DoS attacks-SlowHTTPTest": 0
+    },
+    "2018-02-16": {
+      "Benign": 4115,
+      "DDOS attack-HOIC": 0,
+      "DDOS attack-LOIC-UDP": 0,
+      "DoS attacks-GoldenEye": 0,
+      "DoS attacks-Hulk": 3887,
+      "DoS attacks-SlowHTTPTest": 2108
+    },
+    "2018-02-21": {
+      "Benign": 3883,
+      "DDOS attack-HOIC": 5808,
+      "DDOS attack-LOIC-UDP": 244,
+      "DoS attacks-GoldenEye": 0,
+      "DoS attacks-Hulk": 0,
+      "DoS attacks-SlowHTTPTest": 0
+    }
+  },
+  "loic_source_protocol_codes": {
+    "17": 244
+  },
+  "loic_validated_feature_min_median_max": {
+    "duration_seconds": [
+      119.269111,
+      119.750849,
+      119.999991
+    ],
+    "forward_packets": [
+      75657.0,
+      123543.0,
+      309629.0
+    ],
+    "reverse_packets": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "full_comparison": {
+    "scope": "Official byte-range sample; three captures from one source; development only",
+    "capture_spacing_audit": {
+      "2018-02-15": {
+        "repeated_second_transitions": 4566,
+        "min_positive_gap_seconds": 1.0,
+        "median_positive_gap_seconds": 3.0,
+        "max_gap_seconds": 10514.0
+      },
+      "2018-02-16": {
+        "repeated_second_transitions": 9907,
+        "min_positive_gap_seconds": 1.0,
+        "median_positive_gap_seconds": 3.0,
+        "max_gap_seconds": 23904.0
+      },
+      "2018-02-21": {
+        "repeated_second_transitions": 9564,
+        "min_positive_gap_seconds": 1.0,
+        "median_positive_gap_seconds": 3.0,
+        "max_gap_seconds": 21565.0
+      }
+    },
+    "manifest_sha256": "4e11e7b3ab831757bd4590471b202c0d06fcf13148ec7e05343f811ce2fda425",
+    "input": {
+      "version": "Official public S3 objects pinned by ETag and per-range SHA-256; sampled bytes only",
+      "terms_reference": "https://www.unb.ca/cic/datasets/ids-2018.html",
+      "source_url": "https://registry.opendata.aws/cse-cic-ids2018/",
+      "capture_definition": "Publisher day in source filename and observation date; timezone unspecified",
+      "equivalence_evidence": "CICFlowMeter-V3 closed-flow duration in microseconds and observed forward/reverse packets; no cross-extractor equivalence asserted.",
+      "sha256": "ff33693f8e5837ab6cad8d6b3184b746f188b6c85d5188daac48248b2752f9cd",
+      "rows": 28406,
+      "original_label_counts": {
+        "Benign": 15817,
+        "DDOS attack-HOIC": 5808,
+        "DoS attacks-Hulk": 3887,
+        "DoS attacks-SlowHTTPTest": 2108,
+        "DoS attacks-GoldenEye": 542,
+        "DDOS attack-LOIC-UDP": 244
+      },
+      "mapped_label_counts": {
+        "normal": 15817,
+        "DoS": 12589
+      },
+      "group_count": 3
+    },
+    "features": [
+      "duration_seconds",
+      "forward_packets",
+      "reverse_packets"
+    ],
+    "exclusions_by_capture": {
+      "2018-02-15": {
+        "earlier_capture_exact_matches_excluded": 0,
+        "within_capture_duplicate_conflict_or_out_of_scope_rows_excluded": 1647
+      },
+      "2018-02-16": {
+        "earlier_capture_exact_matches_excluded": 365,
+        "within_capture_duplicate_conflict_or_out_of_scope_rows_excluded": 2170
+      },
+      "2018-02-21": {
+        "earlier_capture_exact_matches_excluded": 762,
+        "within_capture_duplicate_conflict_or_out_of_scope_rows_excluded": 2077
+      }
+    },
+    "splits": {
+      "fit": {
+        "captures": [
+          "2018-02-15"
+        ],
+        "native_labels": {
+          "Benign": 6177,
+          "DoS attacks-GoldenEye": 537
+        },
+        "shared_labels": {
+          "normal": 6177,
+          "DoS": 537
+        }
+      },
+      "tune": {
+        "captures": [
+          "2018-02-16"
+        ],
+        "native_labels": {
+          "Benign": 4092,
+          "DoS attacks-Hulk": 3474,
+          "DoS attacks-SlowHTTPTest": 9
+        },
+        "shared_labels": {
+          "normal": 4092,
+          "DoS": 3483
+        }
+      },
+      "check": {
+        "captures": [
+          "2018-02-21"
+        ],
+        "native_labels": {
+          "DDOS attack-HOIC": 4373,
+          "Benign": 2479,
+          "DDOS attack-LOIC-UDP": 244
+        },
+        "shared_labels": {
+          "DoS": 4617,
+          "normal": 2479
+        }
+      }
+    },
+    "provisional_fpr_budget": 0.005,
+    "engineering_recall_target": 0.9,
+    "models": {
+      "logistic_baseline": {
+        "cpu_p95_ms": 17.685530001108415,
+        "fit_seconds": 0.022626300000410993,
+        "comparison": {
+          "budget_matched": {
+            "threshold": 0.9596677097494277,
+            "tuning_fpr": 0.004887585532746823,
+            "tuning_recall": 0.6574791846109675,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  74,
+                  2405
+                ],
+                [
+                  2234,
+                  2383
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 2405,
+              "false_alerts_per_10000_normal": 9701.492537313432,
+              "macro_f1": 0.26883439743048554,
+              "per_family": {
+                "normal": {
+                  "precision": 0.032062391681109186,
+                  "recall": 0.029850746268656716,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.497702589807853,
+                  "recall": 0.5161360190599956,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 74,
+                  "shared_label": "normal",
+                  "shared_task_recall": 0.029850746268656716
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 2139,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.489137891607592
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 244,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 1.0
+                }
+              }
+            }
+          },
+          "recall_matched": {
+            "threshold": 0.9530010751126948,
+            "tuning_fpr": 0.014173998044965786,
+            "tuning_recall": 0.9750215331610681,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  73,
+                  2406
+                ],
+                [
+                  1162,
+                  3455
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 2406,
+              "false_alerts_per_10000_normal": 9705.526421944332,
+              "macro_f1": 0.34939385781815535,
+              "per_family": {
+                "normal": {
+                  "precision": 0.05910931174089069,
+                  "recall": 0.02944735780556676,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.58948984814878,
+                  "recall": 0.7483214208360407,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 73,
+                  "shared_label": "normal",
+                  "shared_task_recall": 0.02944735780556676
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 3211,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.734278527326778
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 244,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 1.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "lightgbm": {
+        "cpu_p95_ms": 5.002114998569596,
+        "fit_seconds": 0.11127100000157952,
+        "comparison": {
+          "budget_matched": {
+            "threshold": 0.9570762794295716,
+            "tuning_fpr": 0.001466275659824047,
+            "tuning_recall": 0.0005742176284811944,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  2475,
+                  4
+                ],
+                [
+                  4617,
+                  0
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 4,
+              "false_alerts_per_10000_normal": 16.135538523598225,
+              "macro_f1": 0.25859366837321074,
+              "per_family": {
+                "normal": {
+                  "precision": 0.3489847715736041,
+                  "recall": 0.9983864461476402,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 2475,
+                  "shared_label": "normal",
+                  "shared_task_recall": 0.9983864461476402
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                }
+              }
+            }
+          },
+          "recall_matched": {
+            "threshold": 0.9570690348708374,
+            "tuning_fpr": 0.03176930596285435,
+            "tuning_recall": 0.9781797301177146,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  2418,
+                  61
+                ],
+                [
+                  244,
+                  4373
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 61,
+              "false_alerts_per_10000_normal": 246.06696248487293,
+              "macro_f1": 0.9534875434415595,
+              "per_family": {
+                "normal": {
+                  "precision": 0.9083395942900075,
+                  "recall": 0.9753933037515127,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.9862426702751466,
+                  "recall": 0.9471518301927658,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 2418,
+                  "shared_label": "normal",
+                  "shared_task_recall": 0.9753933037515127
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 4373,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "mlp": {
+        "cpu_p95_ms": 2.013645001352415,
+        "fit_seconds": 1.6043495000012626,
+        "comparison": {
+          "budget_matched": {
+            "threshold": null,
+            "tuning_fpr": 0.0,
+            "tuning_recall": 0.0,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  2479,
+                  0
+                ],
+                [
+                  4617,
+                  0
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 0,
+              "false_alerts_per_10000_normal": 0.0,
+              "macro_f1": 0.25890339425587466,
+              "per_family": {
+                "normal": {
+                  "precision": 0.3493517474633596,
+                  "recall": 1.0,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 2479,
+                  "shared_label": "normal",
+                  "shared_task_recall": 1.0
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                }
+              }
+            }
+          },
+          "recall_matched": {
+            "threshold": 0.9614825731555441,
+            "tuning_fpr": 0.03274682306940371,
+            "tuning_recall": 0.9827734711455641,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  380,
+                  2099
+                ],
+                [
+                  0,
+                  4617
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 2099,
+              "false_alerts_per_10000_normal": 8467.12384025817,
+              "macro_f1": 0.5403079412835023,
+              "per_family": {
+                "normal": {
+                  "precision": 1.0,
+                  "recall": 0.15328761597418314,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.6874627754615843,
+                  "recall": 1.0,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 380,
+                  "shared_label": "normal",
+                  "shared_task_recall": 0.15328761597418314
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 4373,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 244,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 1.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "blend_75_tree": {
+        "cpu_p95_ms": 4.7419299989996935,
+        "fit_seconds": null,
+        "comparison": {
+          "budget_matched": {
+            "threshold": null,
+            "tuning_fpr": 0.0,
+            "tuning_recall": 0.0,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  2479,
+                  0
+                ],
+                [
+                  4617,
+                  0
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 0,
+              "false_alerts_per_10000_normal": 0.0,
+              "macro_f1": 0.25890339425587466,
+              "per_family": {
+                "normal": {
+                  "precision": 0.3493517474633596,
+                  "recall": 1.0,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 2479,
+                  "shared_label": "normal",
+                  "shared_task_recall": 1.0
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                }
+              }
+            }
+          },
+          "recall_matched": {
+            "threshold": 0.9589820465180003,
+            "tuning_fpr": 0.026637341153470186,
+            "tuning_recall": 0.9747344243468274,
+            "check": {
+              "confusion_matrix_normal_dos": [
+                [
+                  2427,
+                  52
+                ],
+                [
+                  244,
+                  4373
+                ]
+              ],
+              "normal_rows": 2479,
+              "false_alerts": 52,
+              "false_alerts_per_10000_normal": 209.76200080677694,
+              "macro_f1": 0.9548940757586495,
+              "per_family": {
+                "normal": {
+                  "precision": 0.9086484462748035,
+                  "recall": 0.9790237999193223,
+                  "support": 2479
+                },
+                "DoS": {
+                  "precision": 0.9882485875706215,
+                  "recall": 0.9471518301927658,
+                  "support": 4617
+                }
+              },
+              "by_native_label": {
+                "Benign": {
+                  "rows": 2479,
+                  "shared_task_correct": 2427,
+                  "shared_label": "normal",
+                  "shared_task_recall": 0.9790237999193223
+                },
+                "DDOS attack-HOIC": {
+                  "rows": 4373,
+                  "shared_task_correct": 4373,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "rows": 244,
+                  "shared_task_correct": 0,
+                  "shared_label": "DoS",
+                  "shared_task_recall": 0.0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "score_trace": {
+    "logistic_baseline": {
+      "loic_raw_probability_min_median_max": [
+        2.6662647394523423e-17,
+        4.842396819092859e-16,
+        2.271640084617572e-15
+      ],
+      "loic_calibrated_probability_min_median_max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "loic_log_odds_guard_rows": 244,
+      "check_benign_protocol_codes": {
+        "6": 2060,
+        "17": 385,
+        "0": 34
+      },
+      "operating_points": {
+        "budget_matched": {
+          "threshold": 0.9596677097494277,
+          "loic_dos_predictions": 244,
+          "loic_normal_predictions": 0,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 2405,
+            "alerts_per_10000": 9701.492537313432
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 371,
+            "alerts_per_10000": 9636.363636363636
+          },
+          "check_overall_budget_pass": false,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 704,
+            "alerts_per_10000": 1189.5910780669144
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 266,
+            "alerts_per_10000": 1705.128205128205
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9530010751126948,
+          "loic_dos_predictions": 244,
+          "loic_normal_predictions": 0,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 2406,
+            "alerts_per_10000": 9705.526421944332
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 371,
+            "alerts_per_10000": 9636.363636363636
+          },
+          "check_overall_budget_pass": false,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 734,
+            "alerts_per_10000": 1240.2838796890842
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 266,
+            "alerts_per_10000": 1705.128205128205
+          }
+        }
+      }
+    },
+    "lightgbm": {
+      "loic_raw_probability_min_median_max": [
+        0.0002850528233680372,
+        0.0002850528233680372,
+        0.0002850528233680372
+      ],
+      "loic_calibrated_probability_min_median_max": [
+        0.001036679869587084,
+        0.001036679869587084,
+        0.001036679869587084
+      ],
+      "loic_log_odds_guard_rows": 0,
+      "check_benign_protocol_codes": {
+        "6": 2060,
+        "17": 385,
+        "0": 34
+      },
+      "operating_points": {
+        "budget_matched": {
+          "threshold": 0.9570762794295716,
+          "loic_dos_predictions": 0,
+          "loic_normal_predictions": 244,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 4,
+            "alerts_per_10000": 16.135538523598225
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "check_overall_budget_pass": true,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 215,
+            "alerts_per_10000": 363.2984116255492
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 1,
+            "alerts_per_10000": 6.410256410256411
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9570690348708374,
+          "loic_dos_predictions": 0,
+          "loic_normal_predictions": 244,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 61,
+            "alerts_per_10000": 246.06696248487293
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 6,
+            "alerts_per_10000": 155.84415584415584
+          },
+          "check_overall_budget_pass": false,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 5147,
+            "alerts_per_10000": 8697.19499831024
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 1283,
+            "alerts_per_10000": 8224.358974358975
+          }
+        }
+      }
+    },
+    "mlp": {
+      "loic_raw_probability_min_median_max": [
+        2.708536079566856e-65,
+        1.149689842401661e-58,
+        3.8352520342505954e-55
+      ],
+      "loic_calibrated_probability_min_median_max": [
+        0.9614825731555441,
+        0.9614825731555441,
+        0.9614825731555441
+      ],
+      "loic_log_odds_guard_rows": 244,
+      "check_benign_protocol_codes": {
+        "6": 2060,
+        "17": 385,
+        "0": 34
+      },
+      "operating_points": {
+        "budget_matched": {
+          "threshold": null,
+          "loic_dos_predictions": 0,
+          "loic_normal_predictions": 244,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "check_overall_budget_pass": true,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9614825731555441,
+          "loic_dos_predictions": 244,
+          "loic_normal_predictions": 0,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 2099,
+            "alerts_per_10000": 8467.12384025817
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 8,
+            "alerts_per_10000": 207.7922077922078
+          },
+          "check_overall_budget_pass": false,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 4823,
+            "alerts_per_10000": 8149.712740790807
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 1273,
+            "alerts_per_10000": 8160.25641025641
+          }
+        }
+      }
+    },
+    "blend_75_tree": {
+      "loic_raw_probability_min_median_max": [
+        0.0002137896175260279,
+        0.0002137896175260279,
+        0.0002137896175260279
+      ],
+      "loic_calibrated_probability_min_median_max": [
+        0.2749727626276516,
+        0.2749727626276516,
+        0.2749727626276516
+      ],
+      "loic_log_odds_guard_rows": 0,
+      "check_benign_protocol_codes": {
+        "6": 2060,
+        "17": 385,
+        "0": 34
+      },
+      "operating_points": {
+        "budget_matched": {
+          "threshold": null,
+          "loic_dos_predictions": 0,
+          "loic_normal_predictions": 244,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "check_overall_budget_pass": true,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 0,
+            "alerts_per_10000": 0.0
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9589820465180003,
+          "loic_dos_predictions": 0,
+          "loic_normal_predictions": 244,
+          "check_normal": {
+            "rows": 2479,
+            "alerts": 52,
+            "alerts_per_10000": 209.76200080677694
+          },
+          "check_source_udp_normal": {
+            "rows": 385,
+            "alerts": 3,
+            "alerts_per_10000": 77.92207792207792
+          },
+          "check_overall_budget_pass": false,
+          "separate_normal": {
+            "rows": 5918,
+            "alerts": 3251,
+            "alerts_per_10000": 5493.409935789118
+          },
+          "separate_source_udp_normal": {
+            "rows": 1560,
+            "alerts": 4,
+            "alerts_per_10000": 25.641025641025642
+          }
+        }
+      }
+    }
+  },
+  "separate_source": {
+    "url": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv",
+    "source_bytes": 382636202,
+    "etag": "\"2bfbfdc038eb59f60bb725d9f3ede5d7-23\"",
+    "last_modified": "Thu, 11 Oct 2018 16:09:20 GMT",
+    "capture_day": "2018-02-22",
+    "labels": {
+      "Benign": 8385,
+      "Brute Force -Web": 213
+    },
+    "rejected": {},
+    "observed_time_start_source_local": "2018-02-22T01:00:05",
+    "observed_time_end_source_local": "2018-02-22T12:59:39",
+    "raw_ranges": [
+      {
+        "start": 0,
+        "bytes": 262144,
+        "sha256": "ea4e276efb491f9478e49c4a70dc60e1674ad752cfdbcb6698b1538302336cda"
+      },
+      {
+        "start": 34761278,
+        "bytes": 262144,
+        "sha256": "71bb1dd9359c68d63c411b60c799f89c3a773ed533184f824e9f2023fa26536d"
+      },
+      {
+        "start": 69522556,
+        "bytes": 262144,
+        "sha256": "ecec58389c6b2f6a12aed7f8cd7cf711d6673cecc8489d5371ba60f1c2441033"
+      },
+      {
+        "start": 104283834,
+        "bytes": 262144,
+        "sha256": "eb5b2c130c823e92a739a618c351a43a99e3c9eb15eeb44952165f578649dd0d"
+      },
+      {
+        "start": 139045112,
+        "bytes": 262144,
+        "sha256": "0d3447af2eb4f24682d12f7db40478c2c8fd080e2f037c665953d7cff0848e95"
+      },
+      {
+        "start": 173806390,
+        "bytes": 262144,
+        "sha256": "72b0f1b28779b2127db67c87c8700cd2ca51e84b56e9fe48f828400fb6d9476d"
+      },
+      {
+        "start": 208567668,
+        "bytes": 262144,
+        "sha256": "d85aa788a40558a5a84b413946481fc7a5ef0c2fd763d469a0eea0013ee40c0a"
+      },
+      {
+        "start": 243328946,
+        "bytes": 262144,
+        "sha256": "9ffaa17ba22fd384b60dfa557c05fb09b3f83aaf4abcfe7927fd7f7a5c900686"
+      },
+      {
+        "start": 278090224,
+        "bytes": 262144,
+        "sha256": "e87a9240133e13cab328f92ac96dd66183b03e510100dd06d9dc60957de80247"
+      },
+      {
+        "start": 312851502,
+        "bytes": 262144,
+        "sha256": "a6de916ab903727a4d0070ca6c0c3350042f8cfcb70b78a818fc84ccf8b7b54d"
+      },
+      {
+        "start": 347612780,
+        "bytes": 262144,
+        "sha256": "9a2b1341ba2bca5d0e7833a05615ca5e94ef0e276b749981c2f1ddac8589cf66"
+      },
+      {
+        "start": 382374058,
+        "bytes": 262144,
+        "sha256": "8d6fa611a4cf59b2e541bb9210d825255cae5f3f1768aa5a4ea29a982285cdea"
+      }
+    ]
+  },
+  "separate_excluded_exact_matches": 2234,
+  "separate_benign_protocol_codes": {
+    "6": 4206,
+    "17": 1560,
+    "0": 151,
+    "17,6": 1
+  },
+  "precision_scope": "Binary DoS classifier; LOIC subtype precision is undefined",
+  "protocol_scope": "Publisher-coded flow protocol; mixed codes for a vector are excluded from UDP denominators"
+}

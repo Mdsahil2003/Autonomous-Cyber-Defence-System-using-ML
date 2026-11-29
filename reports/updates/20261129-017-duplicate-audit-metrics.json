@@ -1,0 +1,354 @@
+{
+  "archive": {
+    "combined": {
+      "records": 16232943,
+      "duplicate_record_excess": 410707,
+      "duplicate_record_groups": 107670,
+      "conflicting_observation_groups": 6606,
+      "records_in_conflicting_observations": 13214,
+      "observations_in_multiple_files": 0
+    },
+    "by_file": {
+      "02-14-2018.csv": {
+        "records": 1048575,
+        "duplicate_record_excess": 225628,
+        "duplicate_record_groups": 35401,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-15-2018.csv": {
+        "records": 1048575,
+        "duplicate_record_excess": 2421,
+        "duplicate_record_groups": 1894,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-16-2018.csv": {
+        "records": 1048574,
+        "duplicate_record_excess": 147586,
+        "duplicate_record_groups": 37419,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-20-2018.csv": {
+        "records": 7948748,
+        "duplicate_record_excess": 2,
+        "duplicate_record_groups": 2,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-21-2018.csv": {
+        "records": 1048575,
+        "duplicate_record_excess": 17557,
+        "duplicate_record_groups": 16721,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-22-2018.csv": {
+        "records": 1048575,
+        "duplicate_record_excess": 3278,
+        "duplicate_record_groups": 2824,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-23-2018.csv": {
+        "records": 1048575,
+        "duplicate_record_excess": 2614,
+        "duplicate_record_groups": 2362,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      },
+      "02-28-2018.csv": {
+        "records": 613071,
+        "duplicate_record_excess": 6089,
+        "duplicate_record_groups": 5814,
+        "conflicting_observation_groups": 6601,
+        "records_in_conflicting_observations": 13204,
+        "observations_in_multiple_files": 0
+      },
+      "03-01-2018.csv": {
+        "records": 331100,
+        "duplicate_record_excess": 73,
+        "duplicate_record_groups": 71,
+        "conflicting_observation_groups": 5,
+        "records_in_conflicting_observations": 10,
+        "observations_in_multiple_files": 0
+      },
+      "03-02-2018.csv": {
+        "records": 1048575,
+        "duplicate_record_excess": 5459,
+        "duplicate_record_groups": 5162,
+        "conflicting_observation_groups": 0,
+        "records_in_conflicting_observations": 0,
+        "observations_in_multiple_files": 0
+      }
+    },
+    "archive_sha256": {
+      "archive/02-14-2018.csv": "acff8bc61376ee031d80878ee6099e0b1a87a1bd711d8068298421418c9f8147",
+      "archive/02-15-2018.csv": "fa2947a8256d81ee9103ae16139d62d0e17aa23e696ee80d9e76fb51c01c9c4b",
+      "archive/02-16-2018.csv": "1a4919faa0c49c7af97230b0c2d076eba23ee6dd81103a3801d51ac316355d8b",
+      "archive/02-20-2018.csv": "7287a4d7740a1dddbf330ceb2beb6a4889d33ba63674558a68b5eb50d16711df",
+      "archive/02-21-2018.csv": "a5f4a1c2689e0aa6566c03a58466de9c407c0be0cbd3cc69306544026611be04",
+      "archive/02-22-2018.csv": "da33c927018274f9d49b145baa00e4ce0526c25b3b890b34c489e247b5e24544",
+      "archive/02-23-2018.csv": "d0a7f5059d9823b6e9b392b759e306481a3502d190dea7a1b5502ae079ea069b",
+      "archive/02-28-2018.csv": "f15e2a12304446058a0186c8ad67de2bd15735a9ba5c70c9a1f4c4242ab06771",
+      "archive/03-01-2018.csv": "b0534c5d7d8b41e03df71c6966c995d116a8ed28e61f377c8b14cdf5d28f4edf",
+      "archive/03-02-2018.csv": "d96f38e7496aba83475031e6fb8c6fdf1abf6aa1b71325a917798f3c7de93de1"
+    },
+    "identity": "Schema-tagged all exported fields except the native label; exact textual values"
+  },
+  "nsl_kdd": {
+    "files": {
+      "KDDTrain+.txt": {
+        "rows": 125973,
+        "feature_vectors": 125957,
+        "same_label_excess": 0,
+        "conflicting_label_vectors": 15
+      },
+      "KDDTest+.txt": {
+        "rows": 22544,
+        "feature_vectors": 22487,
+        "same_label_excess": 0,
+        "conflicting_label_vectors": 57
+      },
+      "KDDTest-21.txt": {
+        "rows": 11850,
+        "feature_vectors": 11795,
+        "same_label_excess": 0,
+        "conflicting_label_vectors": 55
+      },
+      "KDDTrain+_20Percent.txt": {
+        "rows": 25192,
+        "feature_vectors": 25191,
+        "same_label_excess": 0,
+        "conflicting_label_vectors": 1
+      }
+    },
+    "overlap": {
+      "KDDTrain+.txt / KDDTest+.txt": {
+        "shared_feature_vectors": 654,
+        "shared_with_common_label": 610,
+        "shared_with_differing_label_sets": 58
+      },
+      "KDDTest+.txt / KDDTest-21.txt": {
+        "shared_feature_vectors": 11795,
+        "shared_with_common_label": 11795,
+        "shared_with_differing_label_sets": 2
+      },
+      "KDDTrain+.txt / KDDTrain+_20Percent.txt": {
+        "shared_feature_vectors": 25191,
+        "shared_with_common_label": 25191,
+        "shared_with_differing_label_sets": 6
+      }
+    },
+    "byte_identical_bundled_aliases": {
+      "KDDTrain+.txt": true,
+      "KDDTest+.txt": true,
+      "KDDTest-21.txt": true,
+      "KDDTrain+_20Percent.txt": true
+    }
+  },
+  "workspace": {
+    "files_hashed": 198,
+    "bytes_hashed": 7187054785,
+    "duplicate_file_groups": {
+      "4e11e7b3ab831757bd4590471b202c0d06fcf13148ec7e05343f811ce2fda425": [
+        ".training-data/cic2018-development-v1/manifest.json",
+        "reports/updates/20261129-013-cic2018-provenance.json"
+      ],
+      "baa849d45746a4b6a9836ae05bf7b035bba78919bd623a1d9c3c1066ef69abd6": [
+        "data/.gitkeep",
+        "models/.gitkeep"
+      ],
+      "356577a52ee7e0f5d071048e1cec1bac8b3979ec3bbccb3a9b560d8fa454cd31": [
+        "data/KDDTest+.arff",
+        "data/nsl-kdd/KDDTest+.arff"
+      ],
+      "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84": [
+        "data/KDDTest+.txt",
+        "data/nsl-kdd/KDDTest+.txt"
+      ],
+      "7e468b36283ababc18b5c8dd55ec1f584c7d66a53a64ca2bee910371e2af5bf1": [
+        "data/KDDTest-21.arff",
+        "data/nsl-kdd/KDDTest-21.arff"
+      ],
+      "746993ac9e25868827cacf09eab450050a2a1056e1ce48a1ad39f5dc801d531d": [
+        "data/KDDTest-21.txt",
+        "data/nsl-kdd/KDDTest-21.txt"
+      ],
+      "e99f4a8ebe3053571ea86f46832ddf3fc168381665f523efa6fde7490d1d3fbe": [
+        "data/KDDTest1.jpg",
+        "data/nsl-kdd/KDDTest1.jpg"
+      ],
+      "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95": [
+        "data/KDDTrain+.txt",
+        "data/nsl-kdd/KDDTrain+.txt"
+      ],
+      "e5e5bf78f93b3d0da92fac27dcc12b423e0f2b3f431e042527f156248eb89370": [
+        "data/KDDTrain+_20Percent.arff",
+        "data/nsl-kdd/KDDTrain+_20Percent.arff"
+      ],
+      "7ea86479faab5ca2190b7f18b4982fb058ce5bf2b46e0e1017d0d9ef90f9c16e": [
+        "data/KDDTrain+_20Percent.txt",
+        "data/nsl-kdd/KDDTrain+_20Percent.txt"
+      ],
+      "15cb3d8c17b8fda4b555e9dc8d7a05ae52a25e0dd0168dc544fd1b073749d6b8": [
+        "data/KDDTrain1.jpg",
+        "data/nsl-kdd/KDDTrain1.jpg"
+      ],
+      "c64423d40f3bb98ca94633f3039078de5be6e912eeac4f1c3857930d068bbf0b": [
+        "data/index.html",
+        "data/nsl-kdd/index.html"
+      ]
+    },
+    "excluded_directory_names": [
+      ".git",
+      ".secrets",
+      ".soc-venv",
+      ".training-venv",
+      ".venv",
+      "__pycache__",
+      "venv"
+    ]
+  },
+  "archive_preparation": {
+    "before": {
+      "fit": {
+        "rows": 247501,
+        "native_class_counts": {
+          "Benign": 127057,
+          "DDOS attack-HOIC": 42860,
+          "DoS attacks-GoldenEye": 41508,
+          "FTP-BruteForce": 11805,
+          "SSH-Bruteforce": 11551,
+          "DoS attacks-Slowloris": 10990,
+          "DDOS attack-LOIC-UDP": 1730
+        }
+      },
+      "tune": {
+        "rows": 328033,
+        "native_class_counts": {
+          "Benign": 158515,
+          "DoS attacks-SlowHTTPTest": 139890,
+          "DoS attacks-Hulk": 28700,
+          "Brute Force -Web": 611,
+          "Brute Force -XSS": 230,
+          "SQL Injection": 87
+        }
+      },
+      "check": {
+        "rows": 275517,
+        "native_class_counts": {
+          "Infilteration": 161934,
+          "Benign": 95926,
+          "Bot": 17657
+        }
+      }
+    },
+    "after": {
+      "fit": {
+        "rows": 148079,
+        "native_class_counts": {
+          "Benign": 69430,
+          "DoS attacks-GoldenEye": 40156,
+          "DDOS attack-HOIC": 22079,
+          "DoS attacks-Slowloris": 8995,
+          "SSH-Bruteforce": 5689,
+          "DDOS attack-LOIC-UDP": 1730
+        }
+      },
+      "tune": {
+        "rows": 117777,
+        "native_class_counts": {
+          "Benign": 104266,
+          "DoS attacks-Hulk": 12990,
+          "Brute Force -Web": 344,
+          "Brute Force -XSS": 124,
+          "SQL Injection": 53
+        }
+      },
+      "check": {
+        "rows": 114255,
+        "native_class_counts": {
+          "Infilteration": 63519,
+          "Benign": 48132,
+          "Bot": 2604
+        }
+      }
+    },
+    "before_fingerprint_intersections": {
+      "fit / tune": 0,
+      "fit / check": 0,
+      "tune / check": 0
+    },
+    "before_distinct_vector_intersections": {
+      "fit / tune": 13286,
+      "fit / check": 10061,
+      "tune / check": 9062
+    },
+    "after_distinct_vector_intersections": {
+      "fit / tune": 0,
+      "fit / check": 0,
+      "tune / check": 0
+    },
+    "exclusions": {
+      "fit": {
+        "input_rows": 247501,
+        "unsupported_label_rows": 0,
+        "input_native_labels": {
+          "Benign": 127057,
+          "DDOS attack-HOIC": 42860,
+          "DoS attacks-GoldenEye": 41508,
+          "FTP-BruteForce": 11805,
+          "SSH-Bruteforce": 11551,
+          "DoS attacks-Slowloris": 10990,
+          "DDOS attack-LOIC-UDP": 1730
+        },
+        "raw_duplicate_rows": 15794,
+        "earlier_role_vector_overlap": 0,
+        "conflicting_native_label_vectors_rows": 15634,
+        "same_label_vector_duplicates": 67994
+      },
+      "tune": {
+        "input_rows": 328033,
+        "unsupported_label_rows": 0,
+        "input_native_labels": {
+          "Benign": 158515,
+          "DoS attacks-SlowHTTPTest": 139890,
+          "DoS attacks-Hulk": 28700,
+          "Brute Force -Web": 611,
+          "Brute Force -XSS": 230,
+          "SQL Injection": 87
+        },
+        "raw_duplicate_rows": 122412,
+        "earlier_role_vector_overlap": 84183,
+        "conflicting_native_label_vectors_rows": 377,
+        "same_label_vector_duplicates": 3284
+      },
+      "check": {
+        "input_rows": 275517,
+        "unsupported_label_rows": 0,
+        "input_native_labels": {
+          "Infilteration": 161934,
+          "Benign": 95926,
+          "Bot": 17657
+        },
+        "raw_duplicate_rows": 765,
+        "earlier_role_vector_overlap": 147763,
+        "conflicting_native_label_vectors_rows": 7384,
+        "same_label_vector_duplicates": 5350
+      }
+    },
+    "non_timing_parity_with_reports": [
+      "20261129-013",
+      "20261129-016"
+    ]
+  }
+}

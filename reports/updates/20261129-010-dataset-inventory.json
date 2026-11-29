@@ -1,0 +1,90 @@
+{
+  "inventory": {
+    "nsl-kdd": {
+      "track": "historical_only",
+      "features": 41,
+      "sha256": {
+        "KDDTrain+.txt": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+        "KDDTest+.txt": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+      },
+      "training_class_counts": {
+        "normal": 67343,
+        "DoS": 45927,
+        "Probe": 11656,
+        "R2L": 995,
+        "U2R": 52
+      },
+      "known_families": [
+        "DoS",
+        "Probe",
+        "R2L",
+        "U2R",
+        "normal"
+      ]
+    },
+    "cic-ids2017": {
+      "track": "requires_local_verified_manifest",
+      "known_families": [
+        "CIC17:Botnet",
+        "CIC17:FTP authentication attack",
+        "CIC17:Heartbleed",
+        "CIC17:Infiltration",
+        "CIC17:SSH authentication attack",
+        "DoS",
+        "Probe",
+        "normal"
+      ]
+    },
+    "cse-cic-ids2018": {
+      "track": "requires_local_verified_manifest",
+      "known_families": [
+        "CIC18:Botnet",
+        "CIC18:FTP authentication attack",
+        "CIC18:Infiltration",
+        "CIC18:SSH authentication attack",
+        "DoS",
+        "normal"
+      ]
+    },
+    "cic-ddos2019": {
+      "track": "requires_local_verified_manifest",
+      "known_families": [
+        "DoS",
+        "Probe",
+        "normal"
+      ]
+    },
+    "unsw-nb15": {
+      "track": "requires_local_verified_manifest",
+      "known_families": [
+        "DoS",
+        "Probe",
+        "UNSW:Analysis",
+        "UNSW:Backdoors",
+        "UNSW:Exploits",
+        "UNSW:Fuzzers",
+        "UNSW:Generic",
+        "UNSW:Shellcode",
+        "UNSW:Worms",
+        "normal"
+      ]
+    },
+    "ton-iot-network": {
+      "track": "requires_local_verified_manifest",
+      "known_families": [
+        "DoS",
+        "Probe",
+        "TON:backdoor",
+        "TON:injection",
+        "TON:mitm",
+        "TON:password",
+        "TON:ransomware",
+        "TON:xss",
+        "normal"
+      ]
+    }
+  },
+  "pooled_comparison": {
+    "status": "No verified normalized source manifests supplied."
+  }
+}

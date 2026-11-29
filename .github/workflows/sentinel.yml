@@ -20,3 +20,5 @@ jobs:
       - run: python -B tests/smoke_mcp.py
       - run: node --check static/soc.js
       - run: node --check static/coverage.js
+
+      - run: node --check static/advisories.js

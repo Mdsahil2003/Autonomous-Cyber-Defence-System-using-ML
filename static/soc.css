@@ -72,3 +72,5 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 46rem) {
   .workspace-grid { grid-template-columns: 1fr; }
 }
+
+.topbar nav a { color: var(--accent); }

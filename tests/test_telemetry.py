@@ -1,8 +1,9 @@
-﻿"""Contract and persistence coverage for passive SOC telemetry."""
+"""Contract and persistence coverage for passive SOC telemetry."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import os
+import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -63,6 +64,27 @@ class TelemetryTests(unittest.TestCase):
             API + "/login", json={"username": username, "password": PASSWORD},
         )
         self.assertEqual(response.status_code, 200, response.json)
+
+    def test_structured_diagnostics_redaction_and_detection_rollback(self):
+        row = self.record(event_id="redaction-canary-event")
+        with self.assertLogs("sentinel.telemetry", level="INFO") as captured:
+            with patch("telemetry_store.correlation", side_effect=sqlite3.OperationalError("private-canary")):
+                failed = self.send(row)
+            self.assertEqual(failed.status_code, 503)
+            self.assertEqual(self.client.get(PATH, headers=READ).json["total"], 0)
+            self.assertEqual(self.send(row).status_code, 201)
+            self.assertEqual(self.send(row).status_code, 200)
+            self.assertEqual(self.send(dict(row, fields={})).status_code, 400)
+        events = [json.loads(record.getMessage()) for record in captured.records]
+        self.assertEqual(events, [
+            {"event": "detection_failed", "status": 503},
+            {"event": "ingest_failed", "status": 503},
+            {"event": "accepted", "status": 201},
+            {"event": "duplicate_suppressed", "status": 200},
+            {"event": "rejected", "status": 400},
+        ])
+        for secret in ("private-canary", "redaction-canary-event", SOURCES["fixture-net"]["token"], "192.0.2.10"):
+            self.assertTrue(all(secret not in line for line in captured.output))
 
     def test_scope_schema_and_no_partial_writes(self):
         valid = self.record()

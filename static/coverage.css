@@ -1,0 +1,33 @@
+body.coverage { background: linear-gradient(150deg, #10233a 0%, #0a1420 39rem); }
+.coverage main { max-width: 78rem; }
+.coverage .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.coverage a { color: #9be9ef; }
+.coverage nav [aria-current] { color: #f0fcff; text-decoration: none; }
+.coverage-heading,.coverage-section-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.coverage-heading h1 { font-size:clamp(1.9rem,5vw,3.1rem); margin:0; letter-spacing:-.04em; }
+.coverage-kicker { color:#8bdee3; font-size:.82rem; letter-spacing:.09em; font-weight:650; text-transform:uppercase; margin:0 0 .35rem; }
+.coverage-metrics,.coverage-grid,.family-grid { display:grid; gap:1rem; margin:1rem 0; }
+.coverage-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.coverage-grid { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:start; }
+.family-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr)); }
+.coverage-metric,.family-card { background:#132238; border:1px solid #304761; border-radius:.85rem; padding:1rem; min-width:0; }
+.coverage-metric { display:grid; gap:.35rem; }
+.coverage-metric strong { font-size:1.85rem; line-height:1.1; color:#acecf0; }
+.coverage-metric span,.family-card p { color:#b5c8dc; }
+.coverage-filters select { width:100%; min-width:0; }
+.coverage-filters { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:.65rem; }
+.coverage-list { list-style:none; padding:0; display:grid; gap:.55rem; }
+.coverage-list li { min-width:0; overflow-wrap:anywhere; }
+.coverage-list li:not(:has(>button)) { background:#122135; border:1px solid #2c4159; border-radius:.55rem; padding:.65rem .8rem; }
+.incident-open { display:grid; gap:.25rem; text-align:left; width:100%; }
+.incident-open small { color:#a9c1da; }
+.coverage-chip { display:inline-block; background:#19354a; color:#a8e0ea; padding:.22rem .5rem; border-radius:1rem; font-size:.78rem; margin:.1rem .2rem .1rem 0; }
+.coverage-chip.verified { background:#163d35; color:#b9f5d6; }
+.family-card h3 { margin:.2rem 0 .5rem; }
+.family-card p { font-size:.9rem; margin:.55rem 0 0; overflow-wrap:anywhere; }
+.coverage #incident-dialog pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:720px) {
+  .coverage-grid { grid-template-columns:1fr; }
+  .coverage-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .coverage .topbar { gap:.55rem; }
+}

@@ -4,8 +4,10 @@ from ipaddress import ip_address
 import json
 import math
 import re
+import sqlite3
 
 from telemetry_rules import RULES, SCHEMAS
+from soc_advisories import observe
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS telemetry_observations (
@@ -55,6 +57,10 @@ SOURCE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}")
 
 
 class Conflict(ValueError):
+    pass
+
+
+class DetectionFailure(RuntimeError):
     pass
 
 
@@ -170,7 +176,11 @@ def ingest(connection, record, actor, mode, predict, now):
          now, record["bucket"], record["entity"], event_fields,
          json.dumps(classification, allow_nan=False) if classification is not None else None),
     )
-    correlation(connection, mode, record)
+    try:
+        correlation(connection, mode, record)
+        observe(connection, record, mode, classification)
+    except sqlite3.Error:
+        raise DetectionFailure from None
     return {"id": cursor.lastrowid, "duplicate": False, "classification": classification}
 
 

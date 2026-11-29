@@ -8,3 +8,7 @@ __pycache__/
 .env
 
 .soc-venv/
+
+.training-venv/
+.training-data/
+/archive/

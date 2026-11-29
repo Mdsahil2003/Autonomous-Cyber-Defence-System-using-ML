@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coverage and incidents | Sentinel SOC</title>
+  <link rel="stylesheet" href="/static/soc.css">
+  <link rel="stylesheet" href="/static/coverage.css">
+  <script defer src="/static/coverage.js"></script>
+  <script defer src="/static/advisories.js"></script>
+</head>
+<body class="coverage">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="topbar"><span class="brand">Sentinel SOC</span>
+    <nav aria-label="Workspace"><a href="/soc">Telemetry events</a><a href="/soc/coverage" aria-current="page">Coverage</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="coverage-heading"><div><p class="coverage-kicker">Security operations</p><h1>Detection coverage</h1></div>
+      <button type="button" id="coverage-refresh">Refresh</button>
+    </div>
+    <p id="coverage-status" role="status">Checking session…</p>
+    <p id="coverage-error" role="alert" hidden></p>
+    <a id="coverage-signin" href="/soc" hidden>Sign in to view coverage</a>
+    <div id="coverage-content" hidden>
+      <div class="coverage-metrics" aria-label="Coverage metrics">
+        <div class="coverage-metric"><strong id="family-count">0</strong><span>Detection families</span></div>
+        <div class="coverage-metric"><strong id="fixture-count">0</strong><span>Fixture verified</span></div>
+        <div class="coverage-metric"><strong id="representative-count">0</strong><span>Representative data verified</span></div>
+        <div class="coverage-metric"><strong id="connected-count">0</strong><span>Connected sources</span></div>
+      </div>
+      <div class="coverage-grid">
+        <section class="panel coverage-queue" aria-labelledby="incident-heading">
+          <div class="coverage-section-heading"><h2 id="incident-heading">Incident queue</h2><span id="incident-total" class="muted"></span></div>
+          <div class="coverage-filters">
+            <label>Detection<select id="incident-rule"><option value="">All detections</option></select></label>
+            <label>Mode<select id="incident-mode"><option value="">All modes</option><option value="live">Live</option><option value="fixture">Fixture</option></select></label>
+          </div>
+          <p id="incident-status" role="status">Loading incidents…</p>
+          <ul id="incident-rows" class="coverage-list"></ul>
+          <nav class="inline pagination" aria-label="Incident pages">
+            <button type="button" id="incident-prev" disabled>Previous</button>
+            <button type="button" id="incident-next" disabled>Next</button>
+          </nav>
+        </section>
+        <section class="panel" aria-labelledby="sources-heading">
+          <h2 id="sources-heading">Telemetry sources</h2>
+          <p id="source-status" class="muted"></p>
+          <ul id="source-rows" class="coverage-list"></ul>
+        </section>
+      </div>
+      <section class="panel" id="rare-advisory-panel" aria-labelledby="rare-advisory-heading" hidden>
+        <div class="coverage-section-heading">
+          <h2 id="rare-advisory-heading">Rare-attack advisories</h2>
+          <button type="button" id="advisory-refresh">Refresh</button>
+        </div>
+        <p class="muted">Classifier outputs require analyst review. Operational validation is pending.</p>
+        <p id="advisory-status" role="status"></p>
+        <ul id="advisory-list" class="coverage-list"></ul>
+        <nav class="inline pagination" aria-label="Advisory pages">
+          <button type="button" id="advisory-prev" disabled>Previous</button>
+          <button type="button" id="advisory-next" disabled>Next</button>
+        </nav>
+      </section>
+      <section aria-labelledby="families-heading">
+        <div class="coverage-section-heading"><h2 id="families-heading">Detection catalog</h2></div>
+        <div id="coverage-families" class="family-grid"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="incident-dialog" aria-labelledby="incident-title">
+    <div class="dialog-heading"><h2 id="incident-title">Incident evidence</h2><form method="dialog"><button autofocus type="submit">Close</button></form></div>
+    <p id="detail-status" role="status"></p><p id="detail-error" role="alert" hidden></p>
+    <div id="incident-detail" hidden>
+      <p id="incident-reason"></p><p id="incident-review-status" class="muted"></p>
+      <h3>Supporting observations</h3>
+      <p id="evidence-count" class="muted"></p><ol id="incident-evidence" class="coverage-list"></ol>
+      <h3>Analyst reviews</h3><ul id="incident-reviews" class="coverage-list"></ul>
+      <form id="incident-review-form" hidden>
+        <label>Verdict<select name="verdict" required><option value="confirmed">Confirmed</option><option value="false_positive">False positive</option><option value="needs_follow_up">Needs follow-up</option></select></label>
+        <label>Review note<textarea name="note" maxlength="2000" rows="2"></textarea></label>
+        <button type="submit" class="primary">Save review</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="advisory-dialog" aria-labelledby="advisory-title">
+    <div class="dialog-heading"><h2 id="advisory-title">Advisory evidence</h2><form method="dialog"><button autofocus type="submit">Close</button></form></div>
+    <p id="advisory-detail-status" role="status"></p>
+    <div id="advisory-detail" hidden>
+      <p id="advisory-evidence-status"></p>
+      <ol id="advisory-evidence" class="coverage-list"></ol>
+      <h3>Analyst reviews</h3><ul id="advisory-reviews" class="coverage-list"></ul>
+      <form id="advisory-review" hidden>
+        <label>Verdict<select name="verdict" required><option value="confirmed">Confirmed</option><option value="false_positive">False positive</option><option value="needs_follow_up">Needs follow-up</option></select></label>
+        <label>Review note<textarea name="note" maxlength="2000" rows="2"></textarea></label>
+        <button type="submit" class="primary">Save review</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,558 @@
+{
+  "scope": "Identical baseline and cleaned inputs; a single deterministic paired rerun",
+  "sample_sha256": "8ee92676af7668ef7b862f09abdb49db1693098bc3f891822b552dc694dce951",
+  "baseline_and_cleaned_identical": true,
+  "false_alert_budget": 0.005,
+  "prepared_rows": {
+    "fit": 148079,
+    "tune": 117777,
+    "check": 114255
+  },
+  "manifest_row_matches_in_raw_sample": 7036,
+  "manifest_row_matches_by_prepared_role": {
+    "fit": 0,
+    "tune": 0,
+    "check": 66
+  },
+  "fit_rows_excluded_by_variant": 0,
+  "fixed_eligible_check_rows": 114189,
+  "fixed_eligible_native_counts": {
+    "Infilteration": 63453,
+    "Benign": 48132,
+    "Bot": 2604
+  },
+  "ambiguous_recorded_label_counts": {
+    "2018-02-28": {
+      "normal": 6602,
+      "infiltration": 6602
+    },
+    "2018-03-01": {
+      "normal": 5,
+      "infiltration": 5
+    }
+  },
+  "ambiguous_unique_model_vectors": 120,
+  "baseline_and_cleaned_budget_results": {
+    "unweighted/lightgbm": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 10,
+        "false_alerts_per_10000_normal": 2.077619878666999,
+        "macro_f1": 0.2968871949049712,
+        "per_family": {
+          "normal": {
+            "precision": 0.4215496474092243,
+            "recall": 0.9997922380121333,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.7058823529411765,
+            "recall": 0.0003633225850401926,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48122,
+            "shared_label": "normal",
+            "shared_task_recall": 0.9997922380121333
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 24,
+            "shared_label": "attack",
+            "shared_task_recall": 0.00037823270767339606
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48122,
+            10
+          ],
+          [
+            66033,
+            24
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 0,
+          "false_alerts_per_10000": 0.0
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "unweighted/xgboost": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 15,
+        "false_alerts_per_10000_normal": 3.1164298180004986,
+        "macro_f1": 0.29711971044635327,
+        "per_family": {
+          "normal": {
+            "precision": 0.4215797082402418,
+            "recall": 0.9996883570181999,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.7222222222222222,
+            "recall": 0.0005903992006903129,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48117,
+            "shared_label": "normal",
+            "shared_task_recall": 0.9996883570181999
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 39,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0006146281499692685
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48117,
+            15
+          ],
+          [
+            66018,
+            39
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 0,
+          "false_alerts_per_10000": 0.0
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "unweighted/mlp": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 0,
+        "false_alerts_per_10000_normal": 0.0,
+        "macro_f1": 0.29652355517770346,
+        "per_family": {
+          "normal": {
+            "precision": 0.4215117042797467,
+            "recall": 1.0,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48132,
+            "shared_label": "normal",
+            "shared_task_recall": 1.0
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48132,
+            0
+          ],
+          [
+            66057,
+            0
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 0,
+          "false_alerts_per_10000": 0.0
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "unweighted/blend_75_tree": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 19,
+        "false_alerts_per_10000_normal": 3.9474777694672984,
+        "macro_f1": 0.29715316210554116,
+        "per_family": {
+          "normal": {
+            "precision": 0.42157051731389317,
+            "recall": 0.9996052522230533,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.6885245901639344,
+            "recall": 0.000635814523820337,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48113,
+            "shared_label": "normal",
+            "shared_task_recall": 0.9996052522230533
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 42,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0006619072384284431
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48113,
+            19
+          ],
+          [
+            66015,
+            42
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 0,
+          "false_alerts_per_10000": 0.0
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "rare_weighted/lightgbm": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 59,
+        "false_alerts_per_10000_normal": 12.257957284135294,
+        "macro_f1": 0.33364918642586977,
+        "per_family": {
+          "normal": {
+            "precision": 0.4297565728895683,
+            "recall": 0.9987742042715865,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.9746563573883161,
+            "recall": 0.03434912272734154,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48073,
+            "shared_label": "normal",
+            "shared_task_recall": 0.9987742042715865
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 2134,
+            "shared_label": "attack",
+            "shared_task_recall": 0.8195084485407066
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 135,
+            "shared_label": "attack",
+            "shared_task_recall": 0.002127558980662853
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48073,
+            59
+          ],
+          [
+            63788,
+            2269
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 1,
+          "false_alerts_per_10000": 1.4585764294049008
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 1
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "rare_weighted/xgboost": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 16,
+        "false_alerts_per_10000_normal": 3.3241918058671986,
+        "macro_f1": 0.30180916370758487,
+        "per_family": {
+          "normal": {
+            "precision": 0.42260399100618323,
+            "recall": 0.9996675808194133,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.9519519519519519,
+            "recall": 0.00479888581073921,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48116,
+            "shared_label": "normal",
+            "shared_task_recall": 0.9996675808194133
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 276,
+            "shared_label": "attack",
+            "shared_task_recall": 0.10599078341013825
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 41,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0006461475422753849
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48116,
+            16
+          ],
+          [
+            65740,
+            317
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 1,
+          "false_alerts_per_10000": 1.4585764294049008
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "rare_weighted/mlp": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 0,
+        "false_alerts_per_10000_normal": 0.0,
+        "macro_f1": 0.29652355517770346,
+        "per_family": {
+          "normal": {
+            "precision": 0.4215117042797467,
+            "recall": 1.0,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48132,
+            "shared_label": "normal",
+            "shared_task_recall": 1.0
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48132,
+            0
+          ],
+          [
+            66057,
+            0
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 0,
+          "false_alerts_per_10000": 0.0
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    },
+    "rare_weighted/blend_75_tree": {
+      "eligible_check": {
+        "normal_rows": 48132,
+        "false_alerts": 9,
+        "false_alerts_per_10000_normal": 1.8698578908002992,
+        "macro_f1": 0.29687458235844727,
+        "per_family": {
+          "normal": {
+            "precision": 0.4215510218383454,
+            "recall": 0.99981301421092,
+            "support": 48132
+          },
+          "attack": {
+            "precision": 0.71875,
+            "recall": 0.0003481841439968512,
+            "support": 66057
+          }
+        },
+        "by_native_label": {
+          "Benign": {
+            "rows": 48132,
+            "shared_task_correct": 48123,
+            "shared_label": "normal",
+            "shared_task_recall": 0.99981301421092
+          },
+          "Bot": {
+            "rows": 2604,
+            "shared_task_correct": 0,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0
+          },
+          "Infilteration": {
+            "rows": 63453,
+            "shared_task_correct": 23,
+            "shared_label": "attack",
+            "shared_task_recall": 0.0003624730115203379
+          }
+        },
+        "confusion_matrix_normal_attack": [
+          [
+            48123,
+            9
+          ],
+          [
+            66034,
+            23
+          ]
+        ],
+        "publisher_coded_benign_udp": {
+          "rows": 6856,
+          "false_alerts": 0,
+          "false_alerts_per_10000": 0.0
+        }
+      },
+      "ambiguous_groups": {
+        "2018-02-28": {
+          "groups": 6601,
+          "flagged_groups": 0
+        },
+        "2018-03-01": {
+          "groups": 5,
+          "flagged_groups": 0
+        }
+      }
+    }
+  },
+  "manifest_sha256": "d9d4cce15f75f4346ce886ced3ce04ddf1c22ad0f7cffe633587e89e2b715fea"
+}

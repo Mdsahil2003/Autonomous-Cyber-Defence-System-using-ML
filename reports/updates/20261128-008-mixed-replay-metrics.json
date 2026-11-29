@@ -1,0 +1,155 @@
+{
+  "scope": "synthetic HTTP replay",
+  "rounds": 20,
+  "offered_interval_ms": 30.0,
+  "requests_by_http_status": {
+    "201": 1760,
+    "200": 1100,
+    "400": 13,
+    "401": 13
+  },
+  "families": {
+    "dos": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 40,
+      "false_alerts": 20,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "recon": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "repeated_failures": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 40,
+      "false_alerts": 20,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "suspicious_signin": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "suspicious_web": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 40,
+      "false_alerts": 20,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "malware": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "ransomware": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "endpoint_privilege": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "lateral_movement": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "phishing": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "unusual_egress": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    },
+    "cloud_identity": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 78.0
+    },
+    "cloud_privilege": {
+      "detected": 40,
+      "missed": 20,
+      "benign": 20,
+      "false_alerts": 0,
+      "duplicate_alerts": 0,
+      "grouping_errors": 0,
+      "trigger_commit_p95_ms": 63.0
+    }
+  },
+  "active_replay_seconds": 144.453,
+  "accepted_per_second_including_pacing": 12.18,
+  "accepted_per_second_during_new_record_requests": 22.85,
+  "new_record_p95_ms": 63.0,
+  "peak_process_rss_bytes": 442015744,
+  "sqlite_initial_bytes": 49152,
+  "sqlite_final_bytes": 864256,
+  "sqlite_growth_bytes": 815104,
+  "restart_restore_verified": true,
+  "redacted_diagnostics": {
+    "accepted": 1760,
+    "duplicate_suppressed": 1100,
+    "rejected": 26,
+    "stale_sources": 1
+  },
+  "before_restart_counts": [
+    880,
+    290,
+    1
+  ],
+  "final_counts": [
+    1760,
+    580,
+    1
+  ]
+}

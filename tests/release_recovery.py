@@ -39,7 +39,7 @@ finally:
 
 
 @contextmanager
-def service(path, directory, read_token, ingest_token, module_root=ROOT):
+def service(path, directory, read_token, ingest_token, module_root=ROOT, *, server=SERVER, logfile_name="server.log", extra_env=None):
     env = {
         **os.environ,
         "PYTHONPATH": str(module_root / "src"),
@@ -49,10 +49,11 @@ def service(path, directory, read_token, ingest_token, module_root=ROOT):
         "SENTINEL_INGEST_TOKEN": ingest_token,
         "SENTINEL_SECURE_COOKIE": "0",
     }
-    logfile = directory / "server.log"
+    env.update(extra_env or {})
+    logfile = directory / logfile_name
     with logfile.open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            [sys.executable, "-B", "-u", "-c", SERVER],
+            [sys.executable, "-B", "-u", "-c", server],
             stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT, env=env, cwd=ROOT,
         )
         try:

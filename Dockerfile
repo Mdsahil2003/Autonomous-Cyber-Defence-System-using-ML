@@ -8,7 +8,7 @@ COPY requirements-soc.txt .
 RUN python -m pip install --no-cache-dir --upgrade "pip>=26.2" && python -m pip install --no-cache-dir -r requirements-soc.txt
 COPY src/ src/
 COPY templates/soc.html templates/coverage.html templates/
-COPY static/soc.js static/soc.css static/coverage.js static/coverage.css static/
+COPY static/soc.js static/soc.css static/coverage.js static/coverage.css static/advisories.js static/
 COPY models/*.pkl models/*.json models/
 COPY data/verified_samples.json data/feature_mappings.json data/
 USER sentinel

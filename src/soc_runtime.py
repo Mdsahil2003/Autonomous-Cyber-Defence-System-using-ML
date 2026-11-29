@@ -11,8 +11,14 @@ from flask import abort, jsonify, render_template, request
 
 from soc import FEATURES, LABELS, ROOT, VERDICTS, create_app as base_app, database, digest, init_db, load_classifier
 from telemetry_rules import RULES, SCHEMAS
-from telemetry_store import Conflict, SCHEMA, SOURCE, ingest, incident_evidence, normalize, observation, utc
+from soc_advisories import SCHEMA as ADVISORY_SCHEMA, register as register_advisories
+from telemetry_store import Conflict, DetectionFailure, SCHEMA, SOURCE, ingest, incident_evidence, normalize, observation, utc
 
+diagnostics = logging.getLogger("sentinel.telemetry")
+diagnostics.setLevel(logging.INFO)
+if not diagnostics.handlers:
+    diagnostics.addHandler(logging.StreamHandler())
+diagnostics.propagate = False
 SOURCE_STALE = 900
 RULE_NAMES = {rule.name for rule in RULES}
 MAX_SQL_ID = 2**63 - 1
@@ -70,7 +76,7 @@ def safe_predict(predict):
 
 def setup(path):
     with database(path) as connection:
-        connection.executescript(SCHEMA)
+        connection.executescript(SCHEMA + ADVISORY_SCHEMA)
 
 
 def pagination():
@@ -107,6 +113,21 @@ def create_app(db_path=None, classifier=None):
         if not token or token == os.getenv("SENTINEL_INGEST_TOKEN") or not hmac.compare_digest(digest(token), digest(bearer())):
             abort(401, "Read authorization required.")
         return None
+
+    @app.after_request
+    def telemetry_diagnostics(response):
+        if request.path == "/soc/api/telemetry" and request.method == "POST":
+            code = response.status_code
+            outcome = {201: "accepted", 200: "duplicate_suppressed"}.get(
+                code, "ingest_failed" if code >= 500 else "rejected"
+            )
+            diagnostics.info(json.dumps({"event": outcome, "status": code}))
+        return response
+
+    @app.errorhandler(DetectionFailure)
+    def failed_detection(_error):
+        diagnostics.error(json.dumps({"event": "detection_failed", "status": 503}))
+        return jsonify(error="Telemetry correlation is temporarily unavailable."), 503
 
     @app.get("/soc/coverage")
     def coverage_page():
@@ -154,6 +175,7 @@ def create_app(db_path=None, classifier=None):
         authenticate_read()
         now = int(time.time())
         with database(db_path) as connection:
+            connection.execute("BEGIN")
             observed = {
                 (row["source"], row["type"]): row for row in connection.execute(
                     """SELECT source,type,MAX(received_at) AS last_seen FROM telemetry_observations
@@ -174,10 +196,27 @@ def create_app(db_path=None, classifier=None):
         for row in fixture_sources:
             summary.append({"source": row["source"], "type": row["type"], "connection_status": "fixture_only",
                             "last_seen": utc(row["last_seen"])})
+        dependencies = {}
+        for kind in SCHEMAS:
+            live = [item for item in summary if item["type"] == kind and item["connection_status"] != "fixture_only"]
+            missing = [item["source"] for item in live if item["connection_status"] != "connected"]
+            if not live:
+                status = "unconfigured"
+            elif not missing:
+                status = "ready"
+            elif len(missing) == len(live):
+                status = "unavailable"
+            else:
+                status = "partial"
+            dependencies[kind] = {"status": status, "missing_sources": missing}
+            stale_count = sum(item["connection_status"] == "stale" for item in live)
+            if stale_count:
+                diagnostics.warning(json.dumps({"event": "stale_sources", "type": kind, "count": stale_count}))
         return jsonify(sources=summary, families=[{
             "rule": rule.name, "family": rule.family, "source": rule.source,
             "required_fields": list(SCHEMAS[rule.source][1]), "fixture_verified": rule.name in verified,
             "representative_verified": False, "blind_spot": rule.blind_spot,
+            "live_dependency": dependencies[rule.source],
         } for rule in RULES])
 
     @app.get("/soc/api/incidents")
@@ -241,6 +280,7 @@ def create_app(db_path=None, classifier=None):
                 abort(404, "Incident not found.")
         return jsonify(analyst=account["username"], verdict=body["verdict"]), 201
 
+    register_advisories(app, db_path, authenticate_read, pagination)
     return app
 
 
@@ -285,6 +325,8 @@ def main():
     else:
         try:
             print(json.dumps(replay(args.db, args.file)))
+        except DetectionFailure:
+            parser.error("Replay rolled back because telemetry correlation failed.")
         except (ValueError, OSError) as error:
             parser.error(str(error))
 

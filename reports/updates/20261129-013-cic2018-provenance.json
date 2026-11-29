@@ -1,0 +1,262 @@
+{
+  "purpose": "development",
+  "dataset": "cse-cic-ids2018",
+  "table": "cic2018-sanitary-sample.csv",
+  "sha256": "ff33693f8e5837ab6cad8d6b3184b746f188b6c85d5188daac48248b2752f9cd",
+  "source_url": "https://registry.opendata.aws/cse-cic-ids2018/",
+  "version": "Official public S3 objects pinned by ETag and per-range SHA-256; sampled bytes only",
+  "terms_reference": "https://www.unb.ca/cic/datasets/ids-2018.html",
+  "citation": "CSE-CIC-IDS2018 from Registry of Open Data on AWS and Sharafaldin et al., Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.",
+  "capture_definition": "Publisher day in source filename and observation date; timezone unspecified",
+  "equivalence_evidence": "CICFlowMeter-V3 closed-flow duration in microseconds and observed forward/reverse packets; no cross-extractor equivalence asserted.",
+  "group_column": "capture",
+  "features": {
+    "duration_seconds": {
+      "column": "Flow Duration",
+      "unit": "microseconds"
+    },
+    "forward_packets": {
+      "column": "Tot Fwd Pkts",
+      "unit": "packets"
+    },
+    "reverse_packets": {
+      "column": "Tot Bwd Pkts",
+      "unit": "packets"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+      "source_bytes": 375945899,
+      "etag": "\"eb1dc2ec76efe09c8995f28bfa4c8656-23\"",
+      "last_modified": "Thu, 11 Oct 2018 16:08:48 GMT",
+      "capture_day": "2018-02-15",
+      "labels": {
+        "Benign": 7819,
+        "DoS attacks-GoldenEye": 542
+      },
+      "rejected": {},
+      "observed_time_start_source_local": "2018-02-15T01:00:30",
+      "observed_time_end_source_local": "2018-02-15T12:58:29",
+      "raw_ranges": [
+        {
+          "start": 0,
+          "bytes": 262144,
+          "sha256": "8106a18c4d379fc6ae97ca777714ef4721d959af589d35498a963dbdd0021842"
+        },
+        {
+          "start": 34153068,
+          "bytes": 262144,
+          "sha256": "012f25a8c077fbb882d5b86db5ced1cd6db2471001334434887f1645f4515e90"
+        },
+        {
+          "start": 68306137,
+          "bytes": 262144,
+          "sha256": "517b86971b6819bd82120c32d26b3e329cef0881800b52c1ab08d568d2393232"
+        },
+        {
+          "start": 102459205,
+          "bytes": 262144,
+          "sha256": "3bd78747ccb087b6d3f05b0f8ccf82cb9dbfd62395e3381acf643f2c5d159a8a"
+        },
+        {
+          "start": 136612274,
+          "bytes": 262144,
+          "sha256": "1615fecbd89872cba4291f87331b97854116df5058635279e26e9ebf049caaf4"
+        },
+        {
+          "start": 170765343,
+          "bytes": 262144,
+          "sha256": "de84159ecbed1a95965bb26c36d7c0a2e2b44f797745ee4a197238657c0f53b3"
+        },
+        {
+          "start": 204918411,
+          "bytes": 262144,
+          "sha256": "76eed617a7a8d8b56ef5e744f917ab0a6b1390b755ab6dfa42d75cc646be9488"
+        },
+        {
+          "start": 239071480,
+          "bytes": 262144,
+          "sha256": "e1a2ac659396851f1058fdf563d817f6af192884991a4124c70a7bee0f4ae20d"
+        },
+        {
+          "start": 273224549,
+          "bytes": 262144,
+          "sha256": "7aed07b7df6a4be3c255f8642a6ddee8322ebcf02c4d7b489868ba1595839089"
+        },
+        {
+          "start": 307377617,
+          "bytes": 262144,
+          "sha256": "6c9dd58c66a89f82962416dc3ce2ef07f6c8ae08c51a05ead5c21bdc341be1f8"
+        },
+        {
+          "start": 341530686,
+          "bytes": 262144,
+          "sha256": "12e0347df51687fe3498a94145c086a61b5cd70a68f075cccb1016468ff61fe0"
+        },
+        {
+          "start": 375683755,
+          "bytes": 262144,
+          "sha256": "c1c0ea21ddefa703e3fec1fd5d49fe46481a5bee4648a6f2ab3845c2930dfbf0"
+        }
+      ]
+    },
+    {
+      "url": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Friday-16-02-2018_TrafficForML_CICFlowMeter.csv",
+      "source_bytes": 333723605,
+      "etag": "\"e68ef27c09c98ba91fe3c6b1108a18b9-20\"",
+      "last_modified": "Thu, 11 Oct 2018 16:03:10 GMT",
+      "capture_day": "2018-02-16",
+      "labels": {
+        "Benign": 4115,
+        "DoS attacks-SlowHTTPTest": 2108,
+        "DoS attacks-Hulk": 3887
+      },
+      "rejected": {},
+      "observed_time_start_source_local": "2018-02-16T01:18:03",
+      "observed_time_end_source_local": "2018-02-16T10:36:33",
+      "raw_ranges": [
+        {
+          "start": 0,
+          "bytes": 262144,
+          "sha256": "687939fce49e11d8fd18619abfe397392d368e1f1d0ecf1bd8190c245e11ec1c"
+        },
+        {
+          "start": 30314678,
+          "bytes": 262144,
+          "sha256": "a528cf561b3172cdd7be78cd9960e43a8f5f7a15f1bca86967177ce65c1b7154"
+        },
+        {
+          "start": 60629356,
+          "bytes": 262144,
+          "sha256": "48407383bd9960442de8ae8a162a8dac7a8c3280e6b93c8f065f737ba9c2eb1e"
+        },
+        {
+          "start": 90944034,
+          "bytes": 262144,
+          "sha256": "b04c43ddb53f22e658ffd5216f97ae0206ff0a58b7c7f9c1628d205868fb6f57"
+        },
+        {
+          "start": 121258713,
+          "bytes": 262144,
+          "sha256": "1ca545c44a1726a6d10f5130c429d6e33ccbc1cea244dc11796f85ce8ffbf83a"
+        },
+        {
+          "start": 151573391,
+          "bytes": 262144,
+          "sha256": "c42c2f6a50a49f4c7cf71555b2bebb2312f4851584b16efc5ee48b8b56a63309"
+        },
+        {
+          "start": 181888069,
+          "bytes": 262144,
+          "sha256": "c0c982630ad6beaeac4653462750558781f71dc3468c7b2a5d40286d94e6d231"
+        },
+        {
+          "start": 212202747,
+          "bytes": 262144,
+          "sha256": "c2c5e50dbfd116e515a5b5cba5cf873c793ab60bf5ee139e1959021a2c2eca0b"
+        },
+        {
+          "start": 242517426,
+          "bytes": 262144,
+          "sha256": "141be318346af79ef8724ded01ba95e001835c33b61ac9cfabc77a119d723c55"
+        },
+        {
+          "start": 272832104,
+          "bytes": 262144,
+          "sha256": "cb1327c825826bfde80cdafe7ce9abea4d1f3f0b6a309ac4f017f1b3b5c9bad8"
+        },
+        {
+          "start": 303146782,
+          "bytes": 262144,
+          "sha256": "6d35d162da650b870381285f14c14588e662210eff5925496d1b528bca61845d"
+        },
+        {
+          "start": 333461461,
+          "bytes": 262144,
+          "sha256": "df6d32766d31bc8fae662d64ba8f2bec1a2f8ff42983648a6e460f1ca0dacf77"
+        }
+      ]
+    },
+    {
+      "url": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+      "source_bytes": 328893673,
+      "etag": "\"3a1d6b804ba9f6a3085973c2fa425883-20\"",
+      "last_modified": "Thu, 11 Oct 2018 16:10:12 GMT",
+      "capture_day": "2018-02-21",
+      "labels": {
+        "Benign": 3883,
+        "DDOS attack-LOIC-UDP": 244,
+        "DDOS attack-HOIC": 5808
+      },
+      "rejected": {},
+      "observed_time_start_source_local": "2018-02-21T02:13:01",
+      "observed_time_end_source_local": "2018-02-21T10:13:15",
+      "raw_ranges": [
+        {
+          "start": 0,
+          "bytes": 262144,
+          "sha256": "2d993afcd6d64a846324062e62f1ceb963f757b8e4ca715a3b2afabb5bc80bc9"
+        },
+        {
+          "start": 29875593,
+          "bytes": 262144,
+          "sha256": "9276af8c8bce1bc8dcad16c16725badfe49189e07354ec2fc9896ab47ce180ff"
+        },
+        {
+          "start": 59751187,
+          "bytes": 262144,
+          "sha256": "d46c37a2328782e466e630df82521eae81c9cc47bb2ea353b7bc0243048a11d7"
+        },
+        {
+          "start": 89626780,
+          "bytes": 262144,
+          "sha256": "6a4339a1ac4355755887d5be88e61727fcf9f6ad49723b18ec7eb48af0bfb366"
+        },
+        {
+          "start": 119502374,
+          "bytes": 262144,
+          "sha256": "70fe0b3e2c1e9d86873fb11687d8ab3e67bf3fdd2cc638eab1f14d555cb15998"
+        },
+        {
+          "start": 149377967,
+          "bytes": 262144,
+          "sha256": "b64d2601596a5885d2a917a37379a5b1e42f0cce75c6042feb8c85ab765009d5"
+        },
+        {
+          "start": 179253561,
+          "bytes": 262144,
+          "sha256": "6763fa98dfd8cfeea56f8d231852c3107f0fe9cb714b86ace3a4a929862ab20f"
+        },
+        {
+          "start": 209129154,
+          "bytes": 262144,
+          "sha256": "354423f2dda92006d01cd7ad78756ffd5d033a72db89c7239fbf35ce4d450bc0"
+        },
+        {
+          "start": 239004748,
+          "bytes": 262144,
+          "sha256": "e98ca5a7ce909cd5cb469fa1df44e9d383c291e3bc809beac87c5a5fbbd4a682"
+        },
+        {
+          "start": 268880341,
+          "bytes": 262144,
+          "sha256": "8d0958c63de6f970366a4dcba480c603e3d23153989676551035eff93947d5ca"
+        },
+        {
+          "start": 298755935,
+          "bytes": 262144,
+          "sha256": "53bdf03d77ea24a962d8b4c0965251346d9311b44656f78145c6f3ab518d65b4"
+        },
+        {
+          "start": 328631529,
+          "bytes": 262144,
+          "sha256": "6b5b564d44255172e6a41e9bd83ea0276f24efa35aa526ce597a4eb19316bbb0"
+        }
+      ]
+    }
+  ],
+  "range_count_per_day": 12,
+  "range_size_bytes": 262144,
+  "temporal_status": "Capture days available; no flow entity ID in selected feature table, irregular event spacing."
+}

@@ -17,7 +17,19 @@ const sample = Object.fromEntries(names.map(name => [name, mapping[name]?.[fixtu
 const loopback = "http://127.0.0.1:5019";
 const server = spawn(python, ["-X", "utf8", "-B", "-c", [
   "import sys; sys.path.insert(0, 'src')",
-  "from soc import create_app, set_account",
+  "from soc import set_account",
+  "from pathlib import Path",
+  "from soc_runtime import create_app, replay",
+  "replay(Path(sys.argv[1]), Path('data/telemetry_network_auth_web.jsonl'))",
+  "replay(Path(sys.argv[1]), Path('data/telemetry_endpoint_email_egress_cloud.jsonl'))",
+  "import json",
+  "data_file = Path(sys.argv[1]).with_suffix('.advisory.jsonl')",
+  "names = json.loads(Path('models/feature_order.json').read_text(encoding='utf-8'))",
+  "mappings = json.loads(Path('data/feature_mappings.json').read_text(encoding='utf-8'))",
+  "raw = json.loads(Path('data/verified_samples.json').read_text(encoding='utf-8'))['R2L']['features']",
+  "features = {name: mappings[name][int(raw[name])] if name in mappings else raw[name] for name in names}",
+  "data_file.write_text(json.dumps(dict(schema_version=1, source='fixture-network', event_id='browser-rare', type='network', observed_at='2026-11-10T13:03:10Z', fields=dict(peer='192.0.2.51', packets=1, destination_ports=[443], features=features))) + '\\n', encoding='utf-8')",
+  "assert replay(Path(sys.argv[1]), data_file)['accepted'] == 1",
   "app = create_app(sys.argv[1])",
   "set_account(sys.argv[1], 'browser-analyst', sys.argv[2], 'analyst')",
   "set_account(sys.argv[1], 'browser-viewer', sys.argv[2], 'viewer')",
@@ -132,6 +144,45 @@ async function run() {
       await click("#previous");
       await wait("document.querySelector('#range').textContent.startsWith('1')");
     }
+    await click('a[href="/soc/coverage"]');
+    await wait(visible("coverage-content"));
+    assert.ok(await js("document.documentElement.scrollWidth <= innerWidth"));
+    assert.equal(await js("document.querySelector('#fixture-count').textContent"), "13");
+    assert.equal(await js("document.querySelector('#representative-count').textContent"), "0");
+    assert.equal(await js("document.querySelectorAll('#source-rows li').length"), 7);
+    assert.match(await js("document.querySelector('#source-rows').textContent"), /Last received:/);
+    assert.match(await js("document.querySelector('#coverage-families').textContent"), /No live source configured/);
+    await js("document.querySelector('#incident-mode').value='live'; document.querySelector('#incident-mode').dispatchEvent(new Event('change'))");
+    await wait("document.querySelector('#incident-status').textContent.includes('No incidents')");
+    await js("document.querySelector('#incident-mode').value='fixture'; document.querySelector('#incident-mode').dispatchEvent(new Event('change')); document.querySelector('#incident-rule').value='unusual_egress'; document.querySelector('#incident-rule').dispatchEvent(new Event('change'))");
+    await wait("document.querySelectorAll('#incident-rows button').length === 1");
+    await js("document.querySelector('#incident-rows button').focus()");
+    await enter();
+    await wait(visible("incident-detail"));
+    assert.match(await js("document.querySelector('#incident-reason').textContent"), /outbound bytes/);
+    assert.equal(await js("document.querySelectorAll('#incident-evidence li').length"), 2);
+    await click("#incident-evidence summary");
+    await wait("document.querySelector('#incident-evidence details').open");
+    await js("document.querySelector('#incident-review-form textarea').value='Checked coverage at " + width + "'");
+    await click("#incident-review-form button");
+    await wait("document.querySelector('#incident-reviews').textContent.includes('Checked coverage at " + width + "')");
+    await click("#incident-dialog form[method=dialog] button");
+    await wait("!document.querySelector('#incident-dialog').open");
+    await wait("document.querySelectorAll('#advisory-list button').length === 1");
+    await click("#advisory-list button");
+    await wait(visible("advisory-detail"));
+    assert.match(await js("document.querySelector('#advisory-title').textContent"), /R2L/);
+    assert.match(await js("document.querySelector('#advisory-evidence').textContent"), /browser-rare.*classifier/);
+    assert.match(await js("document.querySelector('#advisory-evidence-status').textContent"), /Limited validation/);
+    await js("document.querySelector('#advisory-review textarea').value='Advisory checked at " + width + "'");
+    await click("#advisory-review button");
+    await wait("document.querySelector('#advisory-reviews').textContent.includes('Advisory checked at " + width + "')");
+    await click("#advisory-dialog form[method=dialog] button");
+    await wait("!document.querySelector('#advisory-dialog').open");
+    console.log("Chrome " + width + "x" + height + ": advisory evidence and attributed review passed");
+    await click('a[href="/soc"]');
+    await wait(visible("workspace"));
+    console.log("Chrome " + width + "x" + height + ": 13 fixture families, source health, filtered incidents, evidence and review passed");
     await click("#logout");
     await wait(visible("sign-in"));
     console.log("Chrome " + width + "x" + height + ": analyst, ingest, validation, filter, keyboard details, attributed review and sign-out passed");
@@ -145,6 +196,19 @@ async function run() {
   await wait(visible("event-content"));
   assert.equal(await js(visible("review-form")), false);
   await js("document.querySelector('#event-dialog').close()");
+  await click('a[href="/soc/coverage"]');
+  await wait("Boolean(document.querySelector('#incident-rows button'))");
+  await click("#incident-rows button");
+  await wait(visible("incident-detail"));
+  assert.equal(await js(visible("incident-review-form")), false);
+  await click("#incident-dialog form[method=dialog] button");
+  await wait("Boolean(document.querySelector('#advisory-list button'))");
+  await click("#advisory-list button");
+  await wait(visible("advisory-detail"));
+  assert.equal(await js(visible("advisory-review")), false);
+  await click("#advisory-dialog form[method=dialog] button");
+  await click('a[href="/soc"]');
+  await wait(visible("workspace"));
   await call("Network.enable");
   await call("Network.setBlockedURLs", { urls: ["*/soc/api/events?*"] });
   await js("document.querySelector('#filter').dispatchEvent(new Event('change'))");

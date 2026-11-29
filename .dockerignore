@@ -24,3 +24,6 @@ src/services/__pycache__/
 !templates/coverage.html
 !static/coverage.js
 !static/coverage.css
+
+!src/soc_advisories.py
+!static/advisories.js

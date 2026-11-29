@@ -1,0 +1,560 @@
+{
+  "scope": "Official byte-range sample; three captures from one source; development only",
+  "capture_spacing_audit": {
+    "2018-02-15": {
+      "repeated_second_transitions": 4566,
+      "min_positive_gap_seconds": 1.0,
+      "median_positive_gap_seconds": 3.0,
+      "max_gap_seconds": 10514.0
+    },
+    "2018-02-16": {
+      "repeated_second_transitions": 9907,
+      "min_positive_gap_seconds": 1.0,
+      "median_positive_gap_seconds": 3.0,
+      "max_gap_seconds": 23904.0
+    },
+    "2018-02-21": {
+      "repeated_second_transitions": 9564,
+      "min_positive_gap_seconds": 1.0,
+      "median_positive_gap_seconds": 3.0,
+      "max_gap_seconds": 21565.0
+    }
+  },
+  "manifest_sha256": "4e11e7b3ab831757bd4590471b202c0d06fcf13148ec7e05343f811ce2fda425",
+  "input": {
+    "version": "Official public S3 objects pinned by ETag and per-range SHA-256; sampled bytes only",
+    "terms_reference": "https://www.unb.ca/cic/datasets/ids-2018.html",
+    "source_url": "https://registry.opendata.aws/cse-cic-ids2018/",
+    "capture_definition": "Publisher day in source filename and observation date; timezone unspecified",
+    "equivalence_evidence": "CICFlowMeter-V3 closed-flow duration in microseconds and observed forward/reverse packets; no cross-extractor equivalence asserted.",
+    "sha256": "ff33693f8e5837ab6cad8d6b3184b746f188b6c85d5188daac48248b2752f9cd",
+    "rows": 28406,
+    "original_label_counts": {
+      "Benign": 15817,
+      "DDOS attack-HOIC": 5808,
+      "DoS attacks-Hulk": 3887,
+      "DoS attacks-SlowHTTPTest": 2108,
+      "DoS attacks-GoldenEye": 542,
+      "DDOS attack-LOIC-UDP": 244
+    },
+    "mapped_label_counts": {
+      "normal": 15817,
+      "DoS": 12589
+    },
+    "group_count": 3
+  },
+  "features": [
+    "duration_seconds",
+    "forward_packets",
+    "reverse_packets"
+  ],
+  "exclusions_by_capture": {
+    "2018-02-15": {
+      "earlier_capture_exact_matches_excluded": 0,
+      "within_capture_duplicate_conflict_or_out_of_scope_rows_excluded": 1647
+    },
+    "2018-02-16": {
+      "earlier_capture_exact_matches_excluded": 365,
+      "within_capture_duplicate_conflict_or_out_of_scope_rows_excluded": 2170
+    },
+    "2018-02-21": {
+      "earlier_capture_exact_matches_excluded": 762,
+      "within_capture_duplicate_conflict_or_out_of_scope_rows_excluded": 2077
+    }
+  },
+  "splits": {
+    "fit": {
+      "captures": [
+        "2018-02-15"
+      ],
+      "native_labels": {
+        "Benign": 6177,
+        "DoS attacks-GoldenEye": 537
+      },
+      "shared_labels": {
+        "normal": 6177,
+        "DoS": 537
+      }
+    },
+    "tune": {
+      "captures": [
+        "2018-02-16"
+      ],
+      "native_labels": {
+        "Benign": 4092,
+        "DoS attacks-Hulk": 3474,
+        "DoS attacks-SlowHTTPTest": 9
+      },
+      "shared_labels": {
+        "normal": 4092,
+        "DoS": 3483
+      }
+    },
+    "check": {
+      "captures": [
+        "2018-02-21"
+      ],
+      "native_labels": {
+        "DDOS attack-HOIC": 4373,
+        "Benign": 2479,
+        "DDOS attack-LOIC-UDP": 244
+      },
+      "shared_labels": {
+        "DoS": 4617,
+        "normal": 2479
+      }
+    }
+  },
+  "provisional_fpr_budget": 0.005,
+  "engineering_recall_target": 0.9,
+  "models": {
+    "logistic_baseline": {
+      "cpu_p95_ms": 1.3329649977094957,
+      "fit_seconds": 0.005551300004299264,
+      "comparison": {
+        "budget_matched": {
+          "threshold": 0.9596677097494277,
+          "tuning_fpr": 0.004887585532746823,
+          "tuning_recall": 0.6574791846109675,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                74,
+                2405
+              ],
+              [
+                2234,
+                2383
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 2405,
+            "false_alerts_per_10000_normal": 9701.492537313432,
+            "macro_f1": 0.26883439743048554,
+            "per_family": {
+              "normal": {
+                "precision": 0.032062391681109186,
+                "recall": 0.029850746268656716,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.497702589807853,
+                "recall": 0.5161360190599956,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 74,
+                "shared_label": "normal",
+                "shared_task_recall": 0.029850746268656716
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 2139,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.489137891607592
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 244,
+                "shared_label": "DoS",
+                "shared_task_recall": 1.0
+              }
+            }
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9530010751126948,
+          "tuning_fpr": 0.014173998044965786,
+          "tuning_recall": 0.9750215331610681,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                73,
+                2406
+              ],
+              [
+                1162,
+                3455
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 2406,
+            "false_alerts_per_10000_normal": 9705.526421944332,
+            "macro_f1": 0.34939385781815535,
+            "per_family": {
+              "normal": {
+                "precision": 0.05910931174089069,
+                "recall": 0.02944735780556676,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.58948984814878,
+                "recall": 0.7483214208360407,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 73,
+                "shared_label": "normal",
+                "shared_task_recall": 0.02944735780556676
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 3211,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.734278527326778
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 244,
+                "shared_label": "DoS",
+                "shared_task_recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "lightgbm": {
+      "cpu_p95_ms": 1.9523650054907193,
+      "fit_seconds": 0.05072989999462152,
+      "comparison": {
+        "budget_matched": {
+          "threshold": 0.9570762794295716,
+          "tuning_fpr": 0.001466275659824047,
+          "tuning_recall": 0.0005742176284811944,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                2475,
+                4
+              ],
+              [
+                4617,
+                0
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 4,
+            "false_alerts_per_10000_normal": 16.135538523598225,
+            "macro_f1": 0.25859366837321074,
+            "per_family": {
+              "normal": {
+                "precision": 0.3489847715736041,
+                "recall": 0.9983864461476402,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 2475,
+                "shared_label": "normal",
+                "shared_task_recall": 0.9983864461476402
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              }
+            }
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9570690348708374,
+          "tuning_fpr": 0.03176930596285435,
+          "tuning_recall": 0.9781797301177146,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                2418,
+                61
+              ],
+              [
+                244,
+                4373
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 61,
+            "false_alerts_per_10000_normal": 246.06696248487293,
+            "macro_f1": 0.9534875434415595,
+            "per_family": {
+              "normal": {
+                "precision": 0.9083395942900075,
+                "recall": 0.9753933037515127,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.9862426702751466,
+                "recall": 0.9471518301927658,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 2418,
+                "shared_label": "normal",
+                "shared_task_recall": 0.9753933037515127
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 4373,
+                "shared_label": "DoS",
+                "shared_task_recall": 1.0
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "mlp": {
+      "cpu_p95_ms": 0.9069749961781781,
+      "fit_seconds": 0.9810534000062034,
+      "comparison": {
+        "budget_matched": {
+          "threshold": null,
+          "tuning_fpr": 0.0,
+          "tuning_recall": 0.0,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                2479,
+                0
+              ],
+              [
+                4617,
+                0
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 0,
+            "false_alerts_per_10000_normal": 0.0,
+            "macro_f1": 0.25890339425587466,
+            "per_family": {
+              "normal": {
+                "precision": 0.3493517474633596,
+                "recall": 1.0,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 2479,
+                "shared_label": "normal",
+                "shared_task_recall": 1.0
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              }
+            }
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9614825731555441,
+          "tuning_fpr": 0.03274682306940371,
+          "tuning_recall": 0.9827734711455641,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                380,
+                2099
+              ],
+              [
+                0,
+                4617
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 2099,
+            "false_alerts_per_10000_normal": 8467.12384025817,
+            "macro_f1": 0.5403079412835023,
+            "per_family": {
+              "normal": {
+                "precision": 1.0,
+                "recall": 0.15328761597418314,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.6874627754615843,
+                "recall": 1.0,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 380,
+                "shared_label": "normal",
+                "shared_task_recall": 0.15328761597418314
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 4373,
+                "shared_label": "DoS",
+                "shared_task_recall": 1.0
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 244,
+                "shared_label": "DoS",
+                "shared_task_recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "blend_75_tree": {
+      "cpu_p95_ms": 1.861139999164152,
+      "fit_seconds": null,
+      "comparison": {
+        "budget_matched": {
+          "threshold": null,
+          "tuning_fpr": 0.0,
+          "tuning_recall": 0.0,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                2479,
+                0
+              ],
+              [
+                4617,
+                0
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 0,
+            "false_alerts_per_10000_normal": 0.0,
+            "macro_f1": 0.25890339425587466,
+            "per_family": {
+              "normal": {
+                "precision": 0.3493517474633596,
+                "recall": 1.0,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 2479,
+                "shared_label": "normal",
+                "shared_task_recall": 1.0
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              }
+            }
+          }
+        },
+        "recall_matched": {
+          "threshold": 0.9589820465180003,
+          "tuning_fpr": 0.026637341153470186,
+          "tuning_recall": 0.9747344243468274,
+          "check": {
+            "confusion_matrix_normal_dos": [
+              [
+                2427,
+                52
+              ],
+              [
+                244,
+                4373
+              ]
+            ],
+            "normal_rows": 2479,
+            "false_alerts": 52,
+            "false_alerts_per_10000_normal": 209.76200080677694,
+            "macro_f1": 0.9548940757586495,
+            "per_family": {
+              "normal": {
+                "precision": 0.9086484462748035,
+                "recall": 0.9790237999193223,
+                "support": 2479
+              },
+              "DoS": {
+                "precision": 0.9882485875706215,
+                "recall": 0.9471518301927658,
+                "support": 4617
+              }
+            },
+            "by_native_label": {
+              "Benign": {
+                "rows": 2479,
+                "shared_task_correct": 2427,
+                "shared_label": "normal",
+                "shared_task_recall": 0.9790237999193223
+              },
+              "DDOS attack-HOIC": {
+                "rows": 4373,
+                "shared_task_correct": 4373,
+                "shared_label": "DoS",
+                "shared_task_recall": 1.0
+              },
+              "DDOS attack-LOIC-UDP": {
+                "rows": 244,
+                "shared_task_correct": 0,
+                "shared_label": "DoS",
+                "shared_task_recall": 0.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
